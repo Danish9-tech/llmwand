@@ -1,0 +1,57 @@
+{
+  "name": "llmwand",
+  "version": "0.3.0",
+  "description": "One key. Every free LLM. Zero limits. Auto-routing Middle Bridge + User GUI with Live Model Auto-Fetch + Separate Owner Admin Portal & Pro Licensing.",
+  "type": "module",
+  "main": "dist/server.js",
+  "bin": {
+    "llmwand": "./dist/server.js"
+  },
+  "scripts": {
+    "sync:catalog": "tsx scripts/sync-catalog.ts",
+    "dev": "concurrently -n BRIDGE,GUI -c cyan,magenta \"npm run dev:server\" \"npm run dev:web\"",
+    "dev:all": "concurrently -n BRIDGE,GUI,ADMIN -c cyan,magenta,yellow \"npm run dev:server\" \"npm run dev:web\" \"npm run dev:admin\"",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:web": "npm --prefix web run dev",
+    "dev:admin": "npm --prefix admin run dev",
+    "start": "tsx src/server.ts",
+    "build:server": "tsc",
+    "build:web": "npm --prefix web run build",
+    "build:admin": "npm --prefix admin run build",
+    "build:landing": "npm --prefix landing run build",
+    "build": "npm run build:server && npm run build:web",
+    "install:all": "npm install && npm --prefix web install && npm --prefix admin install",
+    "typecheck": "tsc --noEmit && npm --prefix web run typecheck && npm --prefix admin run typecheck",
+    "test": "npx tsx --test src/*.test.ts"
+  },
+  "keywords": [
+    "llm",
+    "router",
+    "ai-gateway",
+    "claude-code",
+    "free-llm",
+    "ollama",
+    "byok",
+    "openai-compatible",
+    "anthropic"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.2",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

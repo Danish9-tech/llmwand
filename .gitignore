@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+data/
+*.log
+.DS_Store
+
+docs/Comparing Local AI Models-*.md
+
+.mcp.json
+MEMORY.md
+seed-providers.sql
+

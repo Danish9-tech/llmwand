@@ -1,0 +1,19 @@
+services:
+  llmwand:
+    build: .
+    container_name: llmwand-gateway
+    restart: unless-stopped
+    ports:
+      - "4100:4100"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4100
+      - LLMWAND_ADMIN_PIN=${LLMWAND_ADMIN_PIN:-llmwand-admin}
+      - LLMWAND_DEFAULT_STRATEGY=${LLMWAND_DEFAULT_STRATEGY:-balanced}
+      - LLMWAND_PRIVACY_SHIELD=${LLMWAND_PRIVACY_SHIELD:-false}
+      - LLMWAND_HEALTH_RADAR=${LLMWAND_HEALTH_RADAR:-true}
+      - LLMWAND_MESH_NODES=${LLMWAND_MESH_NODES:-}
+      - SUPABASE_URL=${SUPABASE_URL:-}
+      - SUPABASE_ANON_KEY=${SUPABASE_ANON_KEY:-}
+    volumes:
+      - ./data:/app/data

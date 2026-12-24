@@ -1,0 +1,2871 @@
+{
+  "version": "2026.12.21",
+  "updatedAt": "2026-12-24T23:33:45.452Z",
+  "providers": [
+    {
+      "id": "ollama",
+      "name": "Ollama (Local)",
+      "category": "local",
+      "authType": "keyless",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "apiKeyUrl": "https://ollama.com/download",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Install Ollama on your machine from ollama.com/download.",
+        "Pull a lightweight coding model: ollama pull qwen2.5-coder:3b",
+        "LLMWand automatically detects all installed Ollama models with zero API keys."
+      ],
+      "limits": {
+        "rpd": 999999,
+        "rpm": 999,
+        "tpd": 999999999,
+        "tpm": 999999
+      },
+      "models": [
+        {
+          "id": "qwen2.5-coder:3b",
+          "name": "Qwen2.5 Coder 3B (Local)",
+          "speed": 70,
+          "maxOutput": 4096,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql"
+          ],
+          "intelligence": 52,
+          "contextWindow": 32768
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "lmstudio",
+      "name": "LM Studio (Local)",
+      "category": "local",
+      "authType": "keyless",
+      "baseUrl": "http://127.0.0.1:1234/v1",
+      "apiKeyUrl": "https://lmstudio.ai/",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open LM Studio and load any downloaded GGUF model.",
+        "Go to the Developer tab and click 'Start Server' (port 1234).",
+        "LLMWand auto-discovers loaded models automatically."
+      ],
+      "limits": {
+        "rpd": 999999,
+        "rpm": 999,
+        "tpd": 999999999,
+        "tpm": 999999
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "kilo",
+      "name": "Kilo Gateway (Keyless)",
+      "category": "cloud_keyless",
+      "authType": "keyless",
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "apiKeyUrl": "https://kilo.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "No account or API key required.",
+        "Enabled automatically in the Keyless tab for high-context coding fallback."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 10000000,
+        "tpm": 250000
+      },
+      "models": [
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "name": "Nemotron 3.5 Lightning (Kilo)",
+          "speed": 65,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools",
+            "reasoning"
+          ],
+          "intelligence": 78,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "name": "Nemotron 3 Nano Omni 30B (Kilo)",
+          "speed": 60,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 262144
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "pollinations",
+      "name": "Pollinations AI (Keyless)",
+      "category": "cloud_keyless",
+      "authType": "keyless",
+      "baseUrl": "https://text.pollinations.ai/openai",
+      "apiKeyUrl": "https://pollinations.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "No signup or API key needed.",
+        "Great keyless fallback for quick chat, docs, and simple coding helpers."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 10,
+        "tpd": 2000000,
+        "tpm": 60000
+      },
+      "models": [
+        {
+          "id": "openai",
+          "name": "Pollinations Default (Keyless)",
+          "speed": 72,
+          "maxOutput": 4096,
+          "capabilities": [
+            "chat",
+            "coding"
+          ],
+          "intelligence": 65,
+          "contextWindow": 128000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "ovh",
+      "name": "OVH AI Endpoints (Keyless)",
+      "category": "cloud_keyless",
+      "authType": "keyless",
+      "baseUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "apiKeyUrl": "https://endpoints.ai.cloud.ovh.net/",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Anonymous access works with low RPM (~2 RPM per model).",
+        "Optional: sign up at endpoints.ai.cloud.ovh.net for an OVH token to lift limits."
+      ],
+      "limits": {
+        "rpd": 200,
+        "rpm": 2,
+        "tpd": 1000000,
+        "tpm": 64000
+      },
+      "models": [
+        {
+          "id": "DeepSeek-V4.1-Flash-1017",
+          "name": "DeepSeek V4.1 Flash (OVH)",
+          "speed": 62,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131072
+        },
+        {
+          "id": "Qwen3.8-27B",
+          "name": "Qwen 3.8 27B (OVH)",
+          "speed": 64,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 85,
+          "contextWindow": 131072
+        },
+        {
+          "id": "gpt-oss-120b",
+          "name": "GPT-OSS 120B (OVH)",
+          "speed": 55,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 84,
+          "contextWindow": 131072
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "llm7",
+      "name": "LLM7 (Keyless / Optional Key)",
+      "category": "cloud_keyless",
+      "authType": "keyless",
+      "baseUrl": "https://api.llm7.io/v1",
+      "apiKeyUrl": "https://llm7.io",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Works anonymously with no API key required.",
+        "Optional: add a free token from llm7.io if you want higher burst limits."
+      ],
+      "limits": {
+        "rpd": 300,
+        "rpm": 10,
+        "tpd": 1000000,
+        "tpm": 64000
+      },
+      "models": [
+        {
+          "id": "gpt-oss-20b",
+          "name": "GPT-OSS 20B (LLM7)",
+          "speed": 75,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "tools"
+          ],
+          "intelligence": 68,
+          "contextWindow": 131072
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "opencode-zen",
+      "name": "OpenCode Zen (Keyless)",
+      "category": "cloud_keyless",
+      "authType": "keyless",
+      "baseUrl": "https://opencode.ai/zen/v1",
+      "apiKeyUrl": "https://opencode.ai/zen",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "No account or API key required for OpenCode Zen free-tier models.",
+        "Enabled automatically in the Keyless tab for fast coding and chat fallback."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 15,
+        "tpd": 2000000,
+        "tpm": 128000
+      },
+      "models": [
+        {
+          "id": "big-pickle",
+          "name": "Big Pickle (OpenCode Zen)",
+          "speed": 72,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 82,
+          "contextWindow": 200000
+        },
+        {
+          "id": "grok-code",
+          "name": "Grok Code Fast (OpenCode Zen)",
+          "speed": 88,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 84,
+          "contextWindow": 256000
+        },
+        {
+          "id": "gpt-5-nano",
+          "name": "GPT-5 Nano (OpenCode Zen)",
+          "speed": 90,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 200000
+        },
+        {
+          "id": "minimax-m2.5-free",
+          "name": "MiniMax M2.5 Free (OpenCode Zen)",
+          "speed": 84,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 83,
+          "contextWindow": 200000
+        },
+        {
+          "id": "kimi-k2.5-free",
+          "name": "Kimi K2.5 Free (OpenCode Zen)",
+          "speed": 80,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 85,
+          "contextWindow": 256000
+        },
+        {
+          "id": "glm-5-free",
+          "name": "GLM-5 Free (OpenCode Zen)",
+          "speed": 78,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 200000
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "groq",
+      "name": "Groq Cloud",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "GROQ_API_KEY",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "apiKeyUrl": "https://console.groq.com/keys",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://console.groq.com/keys and create a free account.",
+        "Generate an API key from your Groq dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Free tier, no credit card. Ultra-fast LPU inference."
+      ],
+      "limits": {
+        "rpd": 1000,
+        "rpm": 30,
+        "tpd": 200000,
+        "tpm": 8000
+      },
+      "models": [
+        {
+          "id": "openai/gpt-oss-120b",
+          "name": "GPT-OSS 120B (Groq)",
+          "speed": 98,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 84,
+          "contextWindow": 131072
+        },
+        {
+          "id": "openai/gpt-oss-20b",
+          "name": "GPT-OSS 20B (Groq)",
+          "speed": 99,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "tools"
+          ],
+          "intelligence": 70,
+          "contextWindow": 131072
+        },
+        {
+          "id": "llama-3.3-70b-versatile",
+          "name": "Llama 3.3 70B (Groq)",
+          "speed": 96,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 78,
+          "contextWindow": 131072
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "name": "qwen/qwen3.8-27b",
+          "speed": 96,
+          "maxOutput": 16000,
+          "sizeLabel": "27B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "google",
+      "name": "Google AI Studio (Gemini)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "GEMINI_API_KEY",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "apiKeyUrl": "https://aistudio.google.com/app/apikey",
+      "requiresCard": false,
+      "trainsOnData": true,
+      "byokSteps": [
+        "Open https://aistudio.google.com/app/apikey and create a free account.",
+        "Generate an API key from your Google AI Studio dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Supports Gemini 3.x Flash / Flash-Lite (Gemini 2.0 Flash was shut down Jun 1, 2026). Free-tier prompts may be used by Google to improve products."
+      ],
+      "limits": {
+        "rpd": 1000,
+        "rpm": 15,
+        "tpd": 6000000,
+        "tpm": 250000
+      },
+      "models": [
+        {
+          "id": "gemini-3.1-flash-lite",
+          "name": "Gemini 3.1 Flash-Lite",
+          "speed": 88,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 78,
+          "contextWindow": 1048576
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "speed": 78,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools",
+            "reasoning"
+          ],
+          "intelligence": 90,
+          "contextWindow": 1048576
+        },
+        {
+          "id": "gemma-4-31b-it",
+          "name": "Gemma 4 31B IT (Google)",
+          "speed": 74,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "vision"
+          ],
+          "intelligence": 76,
+          "contextWindow": 32768
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "speed": 84,
+          "maxOutput": 65000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "speed": 84,
+          "maxOutput": 65000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "gemini-3.5-flash-lite",
+          "name": "Gemini 3.5 Flash-Lite",
+          "speed": 84,
+          "maxOutput": 65000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "gemini-2.5-flash-lite",
+          "name": "Gemini 2.5 Flash-Lite",
+          "speed": 84,
+          "maxOutput": 65000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "gemma-4-26b-a4b-it",
+          "name": "Gemma 4 26B A4B",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "26B-A4B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 256000
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter (:free Catalog)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "OPENROUTER_API_KEY",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "apiKeyUrl": "https://openrouter.ai/keys",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://openrouter.ai/keys and create a free account.",
+        "Generate an API key from your OpenRouter dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: 17 free models (marked with `:free` suffix). OpenAI SDK-compatible."
+      ],
+      "limits": {
+        "rpd": 50,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 200000
+      },
+      "models": [
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "name": "Nemotron 3.5 Lightning (OpenRouter)",
+          "speed": 65,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools",
+            "reasoning"
+          ],
+          "intelligence": 78,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "google/gemma-4-31b-it:free",
+          "name": "Gemma 4 31B (OpenRouter)",
+          "speed": 68,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "reasoning"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262144
+        },
+        {
+          "id": "openrouter/free",
+          "name": "OpenRouter Auto Free",
+          "speed": 70,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "tools"
+          ],
+          "intelligence": 72,
+          "contextWindow": 131072
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "name": "google/gemma-4-26b-a4b-it:free",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "26B-A4B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 262000
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "speed": 72,
+          "maxOutput": 65000,
+          "sizeLabel": "550B-A55B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "name": "nvidia/nemotron-3.5-super-vl:free",
+          "speed": 72,
+          "maxOutput": 131000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "speed": 72,
+          "maxOutput": 65000,
+          "sizeLabel": "30B-A3B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 256000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral AI (Free Experiment Tier)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "MISTRAL_API_KEY",
+      "baseUrl": "https://api.mistral.ai/v1",
+      "apiKeyUrl": "https://console.mistral.ai/api-keys/",
+      "requiresCard": false,
+      "trainsOnData": true,
+      "byokSteps": [
+        "Sign up at console.mistral.ai and select the Free / Experiment tier (phone verification may apply).",
+        "Open 'API Keys' in the left sidebar and click 'Create new key'.",
+        "Paste the key here. Note: Data training may be enabled on the free tier—toggle Privacy Shield if needed."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 2,
+        "tpd": 10000000,
+        "tpm": 500000
+      },
+      "models": [
+        {
+          "id": "codestral-latest",
+          "name": "Codestral Latest",
+          "speed": 78,
+          "maxOutput": 8192,
+          "capabilities": [
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 82,
+          "contextWindow": 256000
+        },
+        {
+          "id": "mistral-small-latest",
+          "name": "Mistral Small Latest",
+          "speed": 82,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "tools"
+          ],
+          "intelligence": 74,
+          "contextWindow": 128000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA NIM",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "NVIDIA_API_KEY",
+      "baseUrl": "https://integrate.api.nvidia.com/v1",
+      "apiKeyUrl": "https://build.nvidia.com/explore/discover",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://build.nvidia.com/explore/discover and create a free account.",
+        "Generate an API key from your NVIDIA NIM dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Free with NVIDIA Developer Program membership. 100+ models. Rate-limited per model."
+      ],
+      "limits": {
+        "rpd": 1000,
+        "rpm": 40,
+        "tpd": 5000000,
+        "tpm": 200000
+      },
+      "models": [
+        {
+          "id": "meta/llama-3.3-70b-instruct",
+          "name": "Llama 3.3 70B (NVIDIA NIM)",
+          "speed": 82,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 78,
+          "contextWindow": 131072
+        },
+        {
+          "id": "qwen/qwen2.5-coder-32b-instruct",
+          "name": "Qwen2.5 Coder 32B (NVIDIA NIM)",
+          "speed": 78,
+          "maxOutput": 8192,
+          "capabilities": [
+            "coding",
+            "sql",
+            "reasoning"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131072
+        },
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "name": "nvidia/nemotron-3-ultra-550b-a55b",
+          "speed": 72,
+          "maxOutput": 262000,
+          "sizeLabel": "550B-A55B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "+ 92 more models",
+          "name": "+ 92 more models",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "vision"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131072
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers AI",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "CLOUDFLARE_API_KEY",
+      "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1",
+      "apiKeyUrl": "https://dash.cloudflare.com/profile/api-tokens",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://dash.cloudflare.com/profile/api-tokens and create a free account.",
+        "Generate an API key from your Cloudflare Workers AI dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: 10,000 Neurons/day free, no credit card required. 60+ models available on the free tier."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 30,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "@cf/openai/gpt-oss-120b",
+          "name": "GPT-OSS 120B (Cloudflare)",
+          "speed": 75,
+          "maxOutput": 4096,
+          "capabilities": [
+            "chat",
+            "coding",
+            "reasoning"
+          ],
+          "intelligence": 82,
+          "contextWindow": 128000
+        },
+        {
+          "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+          "name": "Llama 3.3 70B FP8 (Cloudflare)",
+          "speed": 85,
+          "maxOutput": 4096,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql"
+          ],
+          "intelligence": 78,
+          "contextWindow": 128000
+        },
+        {
+          "id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+          "name": "@cf/meta/llama-4-scout-17b-16e-instruct",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "17B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131000
+        },
+        {
+          "id": "@cf/google/gemma-4-26b-a4b-it",
+          "name": "@cf/google/gemma-4-26b-a4b-it",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "26B-A4B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 256000
+        },
+        {
+          "id": "@cf/zai-org/glm-4.7-flash",
+          "name": "@cf/zai-org/glm-4.7-flash",
+          "speed": 84,
+          "maxOutput": 8192,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131000
+        },
+        {
+          "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+          "name": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "24B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 128000
+        },
+        {
+          "id": "+ 55 more models",
+          "name": "+ 55 more models",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "vision"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131072
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere (Trial Free)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "COHERE_API_KEY",
+      "baseUrl": "https://api.cohere.ai/compatibility/v1",
+      "apiKeyUrl": "https://dashboard.cohere.com/api-keys",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://dashboard.cohere.com/api-keys and create a free account.",
+        "Generate an API key from your Cohere dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Free \"Trial\" API key, no credit card. 1,000 API calls/month. Non-commercial use only."
+      ],
+      "limits": {
+        "rpd": 100,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "command-a-03-2025",
+          "name": "Command A (Cohere)",
+          "speed": 76,
+          "maxOutput": 4096,
+          "capabilities": [
+            "chat",
+            "coding",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 128000
+        },
+        {
+          "id": "command-a-plus-05-2026",
+          "name": "Command A+ (218B)",
+          "speed": 72,
+          "maxOutput": 64000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "command-r-plus-08-2024",
+          "name": "Command R+",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "command-r-08-2024",
+          "name": "Command R",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "command-r7b-12-2024",
+          "name": "Command R7B",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "7B",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "command-a-reasoning-08-2025",
+          "name": "Command A Reasoning",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 256000
+        },
+        {
+          "id": "command-a-translate-08-2025",
+          "name": "Command A Translate",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 8000
+        },
+        {
+          "id": "command-a-vision-07-2025",
+          "name": "Command A Vision",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "command-r7b-arabic-02-2025",
+          "name": "Command R7B Arabic",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "7B",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "c4ai-aya-expanse-32b",
+          "name": "Aya Expanse 32B",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "32B",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "c4ai-aya-vision-32b",
+          "name": "Aya Vision 32B",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "32B",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 16000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "clod",
+      "name": "CLōD",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "CLOD_API_KEY",
+      "baseUrl": "https://api.clod.io/v1",
+      "apiKeyUrl": "https://app.clod.io",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://app.clod.io and create a free account.",
+        "Generate an API key from your CLōD dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Permanent free tier, no credit card: 50 requests and 200K tokens per day, shared across the free text models. Open models hosted on CLōD's own infrastructure. OpenAI SDK-compatible."
+      ],
+      "limits": {
+        "rpd": 50,
+        "rpm": 10,
+        "tpd": 200000,
+        "tpm": 64000
+      },
+      "models": [
+        {
+          "id": "clod/gemma-4-31b-it",
+          "name": "Gemma 4 31B (CLōD)",
+          "speed": 72,
+          "maxOutput": 2048,
+          "capabilities": [
+            "chat",
+            "coding",
+            "vision"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262144
+        },
+        {
+          "id": "clod/qwen3p5-9b",
+          "name": "clod/qwen3p5-9b",
+          "speed": 72,
+          "maxOutput": 2000,
+          "sizeLabel": "9B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262000
+        },
+        {
+          "id": "clod/trinity-mini",
+          "name": "clod/trinity-mini",
+          "speed": 84,
+          "maxOutput": 2000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "aion-labs",
+      "name": "Aion Labs",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "AION_LABS_API_KEY",
+      "baseUrl": "https://api.aionlabs.ai/v1",
+      "apiKeyUrl": "https://www.aionlabs.ai/app/api-keys/",
+      "requiresCard": true,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://www.aionlabs.ai/app/api-keys/ and sign in.",
+        "Generate an API key (permanent free tier).",
+        "Paste it into LLMWand (+ Add Key) to auto-fetch live models."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 200000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "aion-labs/aion-2.0",
+          "name": "aion-labs/aion-2.0",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "aion-labs/aion-rp-llama-3.1-8b",
+          "name": "aion-labs/aion-rp-llama-3.1-8b",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "8B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 32000
+        },
+        {
+          "id": "aion-labs/aion-3.0",
+          "name": "aion-labs/aion-3.0",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "aion-labs/aion-3.0-mini",
+          "name": "aion-labs/aion-3.0-mini",
+          "speed": 84,
+          "maxOutput": 32000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "z-ai-zhipu-ai",
+      "name": "Z AI (Zhipu AI) 🇨🇳",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "Z_AI_ZHIPU_AI_API_KEY",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiKeyUrl": "https://open.bigmodel.cn/usercenter/apikeys",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://open.bigmodel.cn/usercenter/apikeys and create a free account.",
+        "Generate an API key from your Z AI (Zhipu AI) dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Permanent free models, no credit card required."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "glm-4.7-flash",
+          "name": "GLM-4.7-Flash",
+          "speed": 84,
+          "maxOutput": 128000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 200000
+        },
+        {
+          "id": "glm-4.5-flash",
+          "name": "GLM-4.5-Flash (retirement announced)",
+          "speed": 84,
+          "maxOutput": 96000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        },
+        {
+          "id": "glm-4.6v-flash",
+          "name": "GLM-4.6V-Flash",
+          "speed": 84,
+          "maxOutput": 32000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 128000
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "axforge",
+      "name": "AxForge 🇮🇪",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "AXFORGE_API_KEY",
+      "baseUrl": "https://api.axforge.ai/v1",
+      "apiKeyUrl": "https://console.axforge.ai/",
+      "requiresCard": true,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://console.axforge.ai/ and create a free account.",
+        "Generate an API key from your AxForge dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Permanent free tier: 3M tokens every 30 days, shared across models, after a card check (nothing charged). Open models hosted in the EU (Stockholm, Sweden). OpenAI SDK-compatible."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "qwen3.8-27b",
+          "name": "qwen3.8-27b",
+          "speed": 72,
+          "maxOutput": 64000,
+          "sizeLabel": "27B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 262000
+        },
+        {
+          "id": "qwen3.8-flash-next",
+          "name": "qwen3.8-flash-next",
+          "speed": 84,
+          "maxOutput": 64000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 500000
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name": "glm-5.3-flash",
+          "speed": 84,
+          "maxOutput": 64000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 500000
+        },
+        {
+          "id": "mimo-v2.6-flash",
+          "name": "mimo-v2.6-flash",
+          "speed": 84,
+          "maxOutput": 64000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "gonka-broker",
+      "name": "Gonka Broker 🇺🇸",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "GONKA_BROKER_API_KEY",
+      "baseUrl": "https://proxy.gonkabroker.com/v1",
+      "apiKeyUrl": "https://app.gonkabroker.com/signup",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://app.gonkabroker.com/signup and create a free account.",
+        "Generate an API key from your Gonka Broker dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Permanent free tier, no credit card required; phone verification required. ~1M tokens/month (shared, varies by model), resets monthly. Model lineup rotates with network governance — live list at /v1/models."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "MiniMaxAI/MiniMax-M2.7",
+          "name": "MiniMaxAI/MiniMax-M2.7",
+          "speed": 84,
+          "maxOutput": 16000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 200000
+        },
+        {
+          "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "name": "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "speed": 84,
+          "maxOutput": 16000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 400000
+        },
+        {
+          "id": "zai-org/GLM-5.3-Flash",
+          "name": "zai-org/GLM-5.3-Flash",
+          "speed": 84,
+          "maxOutput": 16000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 400000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "inpherio",
+      "name": "Inpherio 🇬🇧",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "INPHERIO_API_KEY",
+      "baseUrl": "https://inpherio.co.uk/v1",
+      "apiKeyUrl": "https://inpherio.co.uk/register",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://inpherio.co.uk/register and create a free account.",
+        "Generate an API key from your Inpherio dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Permanent free tier, no credit card: an account with a verified email and two-factor sign-in (2FA) can call the models marked Free*, up to 25 free calls a day across them. A UK marketplace where independent hosts serve open models on their own GPUs and Macs. OpenAI SDK-compatible."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "gemma4:e4b",
+          "name": "gemma4:e4b",
+          "speed": 90,
+          "maxOutput": 1000,
+          "sizeLabel": "4B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 56,
+          "contextWindow": 131000
+        },
+        {
+          "id": "qwen3.5:2b",
+          "name": "qwen3.5:2b",
+          "speed": 72,
+          "maxOutput": 1000,
+          "sizeLabel": "2B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262000
+        },
+        {
+          "id": "qwen3.5:0.8b",
+          "name": "qwen3.5:0.8b",
+          "speed": 72,
+          "maxOutput": 600,
+          "sizeLabel": "0.8B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262000
+        },
+        {
+          "id": "granite3.3:2b",
+          "name": "granite3.3:2b",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "2B",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "kilo-code",
+      "name": "Kilo Code 🇺🇸",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "KILO_CODE_API_KEY",
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "apiKeyUrl": "https://app.kilo.ai/profile",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://app.kilo.ai/profile and create a free account.",
+        "Generate an API key from your Kilo Code dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Free models with no credit card and no API key required. `kilo-auto/free` auto-router dynamically routes to models in the free pool."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "name": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "speed": 72,
+          "maxOutput": 65000,
+          "sizeLabel": "550B-A55B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "speed": 72,
+          "maxOutput": 65000,
+          "sizeLabel": "30B-A3B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 256000
+        },
+        {
+          "id": "openrouter/free",
+          "name": "openrouter/free",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131072
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning:free",
+          "name": "nvidia/nemotron-3.5-lightning:free",
+          "speed": 84,
+          "maxOutput": 65000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "kilo-auto/free",
+          "name": "kilo-auto/free",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 256000
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl:free",
+          "name": "nvidia/nemotron-3.5-super-vl:free",
+          "speed": 72,
+          "maxOutput": 131000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "stealth/glyph-cluster",
+          "name": "stealth/glyph-cluster",
+          "speed": 72,
+          "maxOutput": 256000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 256000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "llm7-io",
+      "name": "LLM7.io 🇬🇧",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "LLM7_IO_API_KEY",
+      "baseUrl": "https://api.llm7.io/v1",
+      "apiKeyUrl": "https://token.llm7.io",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://token.llm7.io and create a free account.",
+        "Generate an API key from your LLM7.io dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: API gateway whose `turbo` models answer with no key and no account. LLM7 no longer documents this free access or its limits, so it can end without notice."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "gpt-oss:20b",
+          "name": "gpt-oss:20b",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "20B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 128000
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "modelscope",
+      "name": "ModelScope",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "MODELSCOPE_API_KEY",
+      "baseUrl": "https://api-inference.modelscope.cn/v1",
+      "apiKeyUrl": "https://modelscope.cn/my/myaccesstoken",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://modelscope.cn/my/myaccesstoken and sign in.",
+        "Generate a free API access token.",
+        "Paste it into LLMWand (+ Add Key). Permanent free inference quota."
+      ],
+      "limits": {
+        "rpd": 2000,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 120000
+      },
+      "models": [
+        {
+          "id": "Qwen/Qwen3.5-35B-A3B",
+          "name": "Qwen/Qwen3.5-35B-A3B",
+          "speed": 90,
+          "maxOutput": 8192,
+          "sizeLabel": "35B-A3B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 56,
+          "contextWindow": 256000
+        },
+        {
+          "id": "Qwen/Qwen3.5-27B",
+          "name": "Qwen/Qwen3.5-27B",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "27B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 256000
+        },
+        {
+          "id": "+ API-Inference-enabled models",
+          "name": "+ API-Inference-enabled models",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131072
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "ovhcloud-ai-endpoints",
+      "name": "OVHcloud AI Endpoints 🇫🇷",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "OVHCLOUD_AI_ENDPOINTS_API_KEY",
+      "baseUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "apiKeyUrl": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/ and create a free account.",
+        "Generate an API key from your OVHcloud AI Endpoints dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Free anonymous tier (no API key, no signup): 2 RPM per IP per model. 20+ open-weight models hosted in EU. OpenAI SDK-compatible."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "Qwen3.5-397B-A17B",
+          "name": "Qwen3.5-397B-A17B",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "397B-A17B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262000
+        },
+        {
+          "id": "gpt-oss-120b",
+          "name": "gpt-oss-120b",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "120B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131000
+        },
+        {
+          "id": "gpt-oss-20b",
+          "name": "gpt-oss-20b",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "20B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 131000
+        },
+        {
+          "id": "Meta-Llama-3_3-70B-Instruct",
+          "name": "Meta-Llama-3_3-70B-Instruct",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "70B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131000
+        },
+        {
+          "id": "Qwen3.8-27B",
+          "name": "Qwen3.8-27B",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "27B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 262000
+        },
+        {
+          "id": "Qwen3.6-27B",
+          "name": "Qwen3.6-27B",
+          "speed": 72,
+          "maxOutput": 32000,
+          "sizeLabel": "27B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 262000
+        },
+        {
+          "id": "Qwen3.5-9B",
+          "name": "Qwen3.5-9B",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "9B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 262000
+        },
+        {
+          "id": "Qwen2.5-VL-72B-Instruct",
+          "name": "Qwen2.5-VL-72B-Instruct",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "72B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 32000
+        },
+        {
+          "id": "Mistral-Small-3.2-24B-Instruct-2506",
+          "name": "Mistral-Small-3.2-24B-Instruct",
+          "speed": 72,
+          "maxOutput": 4000,
+          "sizeLabel": "24B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 128000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "runcrate",
+      "name": "Runcrate 🇺🇸",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "RUNCRATE_API_KEY",
+      "baseUrl": "https://api.runcrate.ai/v1",
+      "apiKeyUrl": "https://www.runcrate.ai/dashboard/api-keys",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://www.runcrate.ai/dashboard/api-keys and create a free account.",
+        "Generate an API key from your Runcrate dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Free usage on five open models with a GitHub sign-in, no credit card required (the no-card free usage applies to GitHub sign-ins only; a Google sign-up needs a card on file). One allowance per GitHub account at least 30 days old, limited per week (resets every Monday)."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "name": "deepseek-ai/DeepSeek-V4.1-Flash",
+          "speed": 84,
+          "maxOutput": 1000000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "zai-org/GLM-5.3-Flash",
+          "name": "zai-org/GLM-5.3-Flash",
+          "speed": 84,
+          "maxOutput": 1000000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "zai-org/GLM-5.3",
+          "name": "zai-org/GLM-5.3",
+          "speed": 72,
+          "maxOutput": 1000000,
+          "sizeLabel": "Medium",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "Qwen/Qwen3.8-Flash",
+          "name": "Qwen/Qwen3.8-Flash",
+          "speed": 84,
+          "maxOutput": 1000000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "name": "openai/gpt-oss-120b",
+          "speed": 72,
+          "maxOutput": 118000,
+          "sizeLabel": "120B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "siliconflow",
+      "name": "SiliconFlow",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "SILICONFLOW_API_KEY",
+      "baseUrl": "https://api.siliconflow.com/v1",
+      "apiKeyUrl": "https://cloud.siliconflow.com/account/ak",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://cloud.siliconflow.com/account/ak and register.",
+        "Create a new API key.",
+        "Paste it into LLMWand (+ Add Key). Permanent free open-model endpoints available."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 120000
+      },
+      "models": [
+        {
+          "id": "tencent/Hunyuan-MT-7B",
+          "name": "tencent/Hunyuan-MT-7B",
+          "speed": 72,
+          "maxOutput": 8192,
+          "sizeLabel": "7B",
+          "capabilities": [
+            "chat",
+            "tools"
+          ],
+          "intelligence": 76,
+          "contextWindow": 131072
+        }
+      ],
+      "enabled": true,
+      "tierType": "permanent_free"
+    },
+    {
+      "id": "vaaya",
+      "name": "Vaaya 🇺🇸",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "envKey": "VAAYA_API_KEY",
+      "baseUrl": "https://vaaya.ai/api/llm/v1",
+      "apiKeyUrl": "https://vaaya.ai/free-llm-api/key",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://vaaya.ai/free-llm-api/key and create a free account.",
+        "Generate an API key from your Vaaya dashboard and copy it.",
+        "Paste it into LLMWand (+ Add Key). Free tier details: Permanent free tier, no credit card. 200,000 tokens/day and 30 RPM per account on open-weight models. Sign-up needs a GitHub account at least 90 days old."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 200000,
+        "tpm": 100000
+      },
+      "models": [
+        {
+          "id": "openai/gpt-oss-120b:free",
+          "name": "openai/gpt-oss-120b:free",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "120B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131000
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash:free",
+          "name": "deepseek/deepseek-v4-flash:free",
+          "speed": 84,
+          "maxOutput": 8000,
+          "sizeLabel": "Fast",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 86,
+          "contextWindow": 1000000
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "name": "google/gemma-4-26b-a4b-it:free",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "26B-A4B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "vision",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 262000
+        },
+        {
+          "id": "openai/gpt-oss-20b:free",
+          "name": "openai/gpt-oss-20b:free",
+          "speed": 72,
+          "maxOutput": 8000,
+          "sizeLabel": "20B",
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 131000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "ovhcloud",
+      "name": "OVHcloud AI Endpoints (Anonymous)",
+      "category": "cloud_keyless",
+      "authType": "keyless",
+      "tierType": "permanent_free",
+      "baseUrl": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "apiKeyUrl": "https://endpoints.ai.cloud.ovh.net/",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "No signup or API key required — anonymous free tier supports up to 12 RPM.",
+        "Optional: create a free OVHcloud token at endpoints.ai.cloud.ovh.net to raise throughput limits."
+      ],
+      "limits": {
+        "rpd": 1000,
+        "rpm": 12,
+        "tpd": 2000000,
+        "tpm": 128000
+      },
+      "models": [
+        {
+          "id": "DeepSeek-V4.1-Flash-1017",
+          "name": "DeepSeek V4.1 Flash (OVHcloud)",
+          "speed": 70,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "reasoning"
+          ],
+          "intelligence": 86,
+          "contextWindow": 131072
+        },
+        {
+          "id": "Qwen3.8-27B",
+          "name": "Qwen 3.8 27B (OVHcloud)",
+          "speed": 68,
+          "maxOutput": 8192,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 85,
+          "contextWindow": 131072
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "kilocode",
+      "name": "Kilo Code (Auto Free)",
+      "category": "cloud_keyless",
+      "authType": "keyless",
+      "tierType": "permanent_free",
+      "baseUrl": "https://api.kilo.ai/api/gateway",
+      "apiKeyUrl": "https://kilo.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "No API key required for Kilo Code Auto Free tier models.",
+        "Enabled automatically in the Keyless tab for coding and general fallback."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 10000000,
+        "tpm": 250000
+      },
+      "models": [
+        {
+          "id": "kilo/auto-free",
+          "name": "Kilo Code Auto Free",
+          "speed": 76,
+          "maxOutput": 16384,
+          "capabilities": [
+            "chat",
+            "coding",
+            "sql",
+            "tools"
+          ],
+          "intelligence": 80,
+          "contextWindow": 200000
+        }
+      ],
+      "enabled": true
+    },
+    {
+      "id": "orcarouter",
+      "name": "OrcaRouter",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "ORCAROUTER_API_KEY",
+      "baseUrl": "https://api.orcarouter.ai/v1",
+      "apiKeyUrl": "https://orcarouter.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://orcarouter.ai and create a free account.",
+        "Generate an API key from your dashboard.",
+        "Paste it into LLMWand (+ Add Key). Permanent free tier models, no credit card required."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "bazaarlink",
+      "name": "BazaarLink",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "BAZAARLINK_API_KEY",
+      "baseUrl": "https://api.bazaarlink.ai/v1",
+      "apiKeyUrl": "https://bazaarlink.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://bazaarlink.ai and sign up for a free account.",
+        "Copy your OpenAI-compatible API key.",
+        "Paste it into LLMWand (+ Add Key). Permanent free tier, auto-fetches live models."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "requesty",
+      "name": "Requesty",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "REQUESTY_API_KEY",
+      "baseUrl": "https://router.requesty.ai/v1",
+      "apiKeyUrl": "https://app.requesty.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://app.requesty.ai and create a free account.",
+        "Create a router API key.",
+        "Paste it into LLMWand (+ Add Key). Permanent free routing tier available."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 120000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "anyapi",
+      "name": "AnyAPI",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "ANYAPI_API_KEY",
+      "baseUrl": "https://api.anyapi.ai/v1",
+      "apiKeyUrl": "https://anyapi.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://anyapi.ai and register a free account.",
+        "Copy your API key from the console.",
+        "Paste it into LLMWand (+ Add Key). Permanent free tier models included."
+      ],
+      "limits": {
+        "rpd": 400,
+        "rpm": 15,
+        "tpd": 1500000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "free-ai",
+      "name": "Free AI",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "FREE_AI_API_KEY",
+      "baseUrl": "https://api.free.ai/v1",
+      "apiKeyUrl": "https://free.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://free.ai and create a free account.",
+        "Generate an API key from your account settings.",
+        "Paste it into LLMWand (+ Add Key). Permanent free tier, no card required."
+      ],
+      "limits": {
+        "rpd": 400,
+        "rpm": 15,
+        "tpd": 1500000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "agnes-ai",
+      "name": "Agnes AI",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "AGNES_AI_API_KEY",
+      "baseUrl": "https://api.agnes.ai/v1",
+      "apiKeyUrl": "https://agnes.ai",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://agnes.ai and create a free account.",
+        "Copy your OpenAI-compatible API key.",
+        "Paste it into LLMWand (+ Add Key). Permanent free tier."
+      ],
+      "limits": {
+        "rpm": 20,
+        "rpd": 500,
+        "tpm": 100000,
+        "tpd": 1500000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "nscale",
+      "name": "Nscale",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "NSCALE_API_KEY",
+      "baseUrl": "https://inference.api.nscale.com/v1",
+      "apiKeyUrl": "https://www.nscale.com",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://www.nscale.com and create a free developer account.",
+        "Generate an API token from the inference console.",
+        "Paste it into LLMWand (+ Add Key). Permanent free serverless tier."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 120000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "z-ai",
+      "name": "Z AI (Zhipu AI)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "Z_AI_API_KEY",
+      "baseUrl": "https://open.bigmodel.cn/api/paas/v4",
+      "apiKeyUrl": "https://open.bigmodel.cn/usercenter/apikeys",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://open.bigmodel.cn/usercenter/apikeys and sign up.",
+        "Create a free API key for GLM Flash permanent-free models.",
+        "Paste it into LLMWand (+ Add Key)."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 2000000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "bfl",
+      "name": "Black Forest Labs (BFL)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "BFL_API_KEY",
+      "baseUrl": "https://api.bfl.ai/v1",
+      "apiKeyUrl": "https://dashboard.bfl.ai/get-started",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://dashboard.bfl.ai/get-started and create an account.",
+        "Generate a BFL API key for FLUX image generation.",
+        "Paste it into LLMWand (+ Add Key). Permanent free image tier available."
+      ],
+      "limits": {
+        "rpd": 200,
+        "rpm": 10,
+        "tpd": 500000,
+        "tpm": 60000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras Inference",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "CEREBRAS_API_KEY",
+      "baseUrl": "https://api.cerebras.ai/v1",
+      "apiKeyUrl": "https://cloud.cerebras.ai/",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://cloud.cerebras.ai/ and create an account.",
+        "Generate an API key.",
+        "Trial Credits: Free trial credits for ultra-fast inference (subject to expiry/quota)."
+      ],
+      "limits": {
+        "rpd": 1000,
+        "rpm": 30,
+        "tpd": 1000000,
+        "tpm": 60000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "sambanova",
+      "name": "SambaNova Cloud",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "SAMBANOVA_API_KEY",
+      "baseUrl": "https://api.sambanova.ai/v1",
+      "apiKeyUrl": "https://cloud.sambanova.ai/apis",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://cloud.sambanova.ai/apis and create an account.",
+        "Copy your API key.",
+        "Trial Credits: Starter trial credit granted on signup; credit expires after trial period."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "nebius",
+      "name": "Nebius AI Studio",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "NEBIUS_API_KEY",
+      "baseUrl": "https://api.studio.nebius.ai/v1",
+      "apiKeyUrl": "https://studio.nebius.ai/",
+      "requiresCard": true,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://studio.nebius.ai/ and sign up (card verification may be required).",
+        "Create an API key.",
+        "Trial Credits: One-time trial credit; billed pay-as-you-go once credits expire."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 30,
+        "tpd": 1500000,
+        "tpm": 120000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "ai21",
+      "name": "AI21 Labs",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "AI21_API_KEY",
+      "baseUrl": "https://api.ai21.com/studio/v1",
+      "apiKeyUrl": "https://studio.ai21.com/",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://studio.ai21.com/ and sign up.",
+        "Generate an API key from Settings.",
+        "Trial Credits: $10 free trial credit valid for 3 months; card required thereafter."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "vercel-gateway",
+      "name": "Vercel AI Gateway",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "VERCEL_AI_GATEWAY_KEY",
+      "baseUrl": "https://ai-gateway.vercel.sh/v1",
+      "apiKeyUrl": "https://vercel.com/ai-gateway",
+      "requiresCard": true,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://vercel.com/ai-gateway and create a gateway key.",
+        "Paste it into LLMWand (+ Add Key).",
+        "Trial Credits: Monthly starter trial credits; card required for overages/higher tiers."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 30,
+        "tpd": 1500000,
+        "tpm": 120000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "longcat",
+      "name": "LongCat",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "LONGCAT_API_KEY",
+      "baseUrl": "https://api.longcat.chat/openai/v1",
+      "apiKeyUrl": "https://longcat.chat/",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://longcat.chat/ and create an account.",
+        "Generate an OpenAI-compatible API key.",
+        "Trial Credits: Limited free trial credit quota; expires per account schedule."
+      ],
+      "limits": {
+        "rpd": 500,
+        "rpm": 20,
+        "tpd": 1000000,
+        "tpm": 100000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "DEEPSEEK_API_KEY",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "apiKeyUrl": "https://platform.deepseek.com/api_keys",
+      "requiresCard": true,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://platform.deepseek.com/api_keys and sign up.",
+        "Create an API key.",
+        "Trial Credits: Small one-time signup trial credit (expires); card/top-up required afterward."
+      ],
+      "limits": {
+        "rpd": 1000,
+        "rpm": 30,
+        "tpd": 2000000,
+        "tpm": 120000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "alibaba-bailian",
+      "name": "Alibaba Bailian (Qwen)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "ALIBABA_BAILIAN_API_KEY",
+      "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+      "apiKeyUrl": "https://bailian.console.alibabacloud.com/",
+      "requiresCard": true,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://bailian.console.alibabacloud.com/ (Alibaba Bailian) and create an API key.",
+        "Paste it into LLMWand (+ Add Key).",
+        "Trial Credits: Free trial token credits per model expire after activation window; card required for billing."
+      ],
+      "limits": {
+        "rpd": 1000,
+        "rpm": 30,
+        "tpd": 2000000,
+        "tpm": 150000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "bytez",
+      "name": "Bytez",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "BYTEZ_API_KEY",
+      "baseUrl": "https://api.bytez.com/models/v2/openai/v1",
+      "apiKeyUrl": "https://bytez.com/api",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://bytez.com/api and create a free account.",
+        "Generate an API key from your Bytez dashboard.",
+        "Paste it into LLMWand (+ Add Key). Permanent free tier includes $1 credit every 4 weeks."
+      ],
+      "limits": {
+        "rpm": 20,
+        "rpd": 500,
+        "tpm": 100000,
+        "tpd": 1000000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "watsonx",
+      "name": "IBM watsonx.ai (Lite)",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "permanent_free",
+      "envKey": "WATSONX_API_KEY",
+      "baseUrl": "https://us-south.ml.cloud.ibm.com/ml/v1",
+      "apiKeyUrl": "https://cloud.ibm.com/iam/apikeys",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://cloud.ibm.com/iam/apikeys and create a free IBM Cloud Lite account.",
+        "Create an IAM API key for watsonx.ai.",
+        "Paste it into LLMWand (+ Add Key). Permanent free Lite plan includes 300K tokens/month."
+      ],
+      "limits": {
+        "rpm": 10,
+        "rpd": 200,
+        "tpm": 50000,
+        "tpd": 300000
+      },
+      "models": [],
+      "enabled": true
+    },
+    {
+      "id": "lemondata",
+      "name": "LemonData",
+      "category": "cloud_byok",
+      "authType": "bearer",
+      "tierType": "trial",
+      "envKey": "LEMONDATA_API_KEY",
+      "baseUrl": "https://api.lemondata.cc/v1",
+      "apiKeyUrl": "https://lemondata.cc",
+      "requiresCard": false,
+      "trainsOnData": false,
+      "byokSteps": [
+        "Open https://lemondata.cc and create an account.",
+        "Copy your OpenAI-compatible API key.",
+        "Trial Credits: $1 free signup credit (one-time trial; top-up required afterward)."
+      ],
+      "limits": {
+        "rpm": 20,
+        "rpd": 500,
+        "tpm": 100000,
+        "tpd": 1000000
+      },
+      "models": [],
+      "enabled": true
+    }
+  ]
+}
