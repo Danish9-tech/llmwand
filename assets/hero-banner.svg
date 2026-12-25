@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="auto" role="img" aria-label="LLMWand Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="50%" stop-color="#0b0f1a"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="cyanGlow" cx="22%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="82%" cy="76%" r="46%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#a5f3fc"/>
+      <stop offset="100%" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.7"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-opacity="0.28" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="420" rx="24" fill="url(#bgGrad)"/>
+  <rect width="1200" height="420" rx="24" fill="url(#grid)"/>
+  <rect width="1200" height="420" rx="24" fill="url(#cyanGlow)"/>
+  <rect width="1200" height="420" rx="24" fill="url(#goldGlow)"/>
+  <rect x="2" y="2" width="1196" height="416" rx="22" fill="none" stroke="url(#borderGrad)" stroke-width="2"/>
+
+  <!-- Top Badge -->
+  <rect x="462" y="54" width="276" height="34" rx="17" fill="#0b0f1a" stroke="#00e5ff" stroke-opacity="0.45" stroke-width="1"/>
+  <circle cx="486" cy="71" r="4" fill="#00e5ff"/>
+  <text x="502" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#a5f3fc" letter-spacing="0.6">OPEN-SOURCE CORE · v0.3</text>
+
+  <!-- Brand Icon + Wordmark -->
+  <g transform="translate(384, 118)">
+    <rect x="0" y="6" width="66" height="66" rx="18" fill="#00e5ff" fill-opacity="0.14" stroke="#00e5ff" stroke-opacity="0.6" stroke-width="1.5"/>
+    <path d="M18 52 L44 26 M38 22 L46 22 L46 30 M26 20 L28 26 L34 28 L28 30 L26 36 L24 30 L18 28 L24 26 Z" stroke="#00e5ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="86" y="62" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800" fill="url(#titleGrad)" letter-spacing="-1.5">LLMWand</text>
+  </g>
+
+  <!-- Tagline -->
+  <text x="600" y="240" text-anchor="middle" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="25" font-weight="500" fill="#e2e8f0">One Free AI Gateway. Every Coding Agent. Zero Limits.</text>
+  <text x="600" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#94a3b8">http://127.0.0.1:4100/v1 · OpenAI &amp; Anthropic Compatible · Encrypted AES-256 Vault</text>
+
+  <!-- 3 Glowing Stat Pills -->
+  <g transform="translate(152, 314)">
+    <rect x="0" y="0" width="290" height="52" rx="26" fill="#0b0f1a" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="28" cy="26" r="5" fill="#00e5ff"/>
+    <text x="45" y="31" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">49+ Free &amp; Keyless Providers</text>
+  </g>
+
+  <g transform="translate(466, 314)">
+    <rect x="0" y="0" width="268" height="52" rx="26" fill="#0b0f1a" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="28" cy="26" r="5" fill="#f59e0b"/>
+    <text x="45" y="31" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#fef3c7">60–80% Context Diet</text>
+  </g>
+
+  <g transform="translate(758, 314)">
+    <rect x="0" y="0" width="290" height="52" rx="26" fill="#0b0f1a" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="28" cy="26" r="5" fill="#34d399"/>
+    <text x="45" y="31" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#d1fae5">100% Local-First Security</text>
+  </g>
+</svg>
