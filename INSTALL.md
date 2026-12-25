@@ -6,6 +6,7 @@ Everything you need to install, run, update, secure, and uninstall **LLMWand** o
 
 ## Table of Contents
 - [Quick Start (One-Liner)](#quick-start-one-liner)
+- [Desktop App (Windows, macOS, Linux)](#desktop-app-windows-macos-linux)
 - [One-Click Launcher Scripts](#one-click-launcher-scripts)
 - [Docker Compose](#docker-compose)
 - [Local Development](#local-development)
@@ -36,6 +37,54 @@ LLMWAND_DIR=~/my-llmwand PORT=4100 HOST_BIND=127.0.0.1 \
 ```
 
 Open **`http://127.0.0.1:4100`**, grab your **Master Virtual Key (`sk-lw-...`)** from **Overview**, and you are ready to go.
+
+---
+
+## Desktop App (Windows, macOS, Linux)
+
+LLMWand includes a lightweight **Electron system-tray desktop app** (`desktop/`) that bundles the local bridge and dashboard into a single native app — no separate Node.js install required in packaged builds.
+
+### Features
+- **System Tray Icon** with:
+  - **Open Dashboard** (`http://127.0.0.1:4100`)
+  - **Copy Master Key** (`sk-lw-...`) straight to clipboard
+  - **Open Data Folder**
+  - **Start at Login** toggle
+  - **Quit LLMWand** (cleanly stops the local bridge)
+- Closing the window hides it to the tray while keeping your local `/v1` endpoint alive for coding agents.
+
+### Option A: Download Pre-Built Installers (Recommended)
+1. Open **[GitHub Releases](https://github.com/Danish9-tech/llmwand/releases/latest)** (or **GitHub → Actions → Build Desktop Release**).
+2. Download the file for your OS:
+   - **Windows:** `LLMWand-Setup-<version>.exe` (installer) or portable `.zip`
+   - **macOS:** `LLMWand-<version>.dmg` or `.zip`
+   - **Linux:** `LLMWand-<version>.AppImage`
+3. Install and launch — LLMWand starts in your system tray automatically.
+   - *Note for unsigned builds:* On Windows SmartScreen, click **More info → Run anyway**.
+
+### Option B: Build from Source
+```bash
+git clone https://github.com/Danish9-tech/llmwand.git
+cd llmwand
+npm run install:all
+npm run build
+npm --prefix desktop install
+
+# Run locally in desktop mode
+npm run desktop:dev
+
+# Or package installers (output saved to desktop/dist-electron/)
+npm run desktop:dist:win          # Windows (.exe + .zip)
+npm run desktop:dist:mac          # macOS (.dmg + .zip)
+npm --prefix desktop run dist:linux  # Linux (.AppImage)
+```
+
+### Option C: Trigger Cloud Build (Maintainers)
+```bash
+git tag v0.3.0
+git push origin v0.3.0
+```
+GitHub Actions (`.github/workflows/desktop-release.yml`) automatically builds Windows, macOS, and Linux installers in the cloud.
 
 ---
 
