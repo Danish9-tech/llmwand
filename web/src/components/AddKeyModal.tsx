@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Crown, ExternalLink, FileUp, Globe, KeyRound, Loader2, X } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Crown, ExternalLink, FileUp, Globe, KeyRound, Loader2, Upload, X } from 'lucide-react';
 import { api, DiscoveredModel, LicenseStatus, ProviderItem } from '../lib/api';
 
 interface Props {
@@ -39,6 +39,10 @@ export const AddKeyModal: React.FC<Props> = ({
   // Import file tab
   const [importContent, setImportContent] = useState('');
   const [importFormat, setImportFormat] = useState<'env' | 'json'>('env');
+  const [uploadedFileName, setUploadedFileName] = useState('');
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const firstProviderIdRef = useRef(providers[0]?.id || 'groq');
+  firstProviderIdRef.current = providers[0]?.id || 'groq';
 
   // Custom endpoint tab
   const [customName, setCustomName] = useState('');
@@ -56,11 +60,12 @@ export const AddKeyModal: React.FC<Props> = ({
 
   useEffect(() => {
     if (!open) return;
-    setProviderId(initialProviderId || providers[0]?.id || 'groq');
+    setProviderId(initialProviderId || firstProviderIdRef.current);
     setMode('provider');
+    setUploadedFileName('');
     setError('');
     setRequiresPro(false);
-  }, [open, initialProviderId, providers]);
+  }, [open, initialProviderId]);
 
   if (!open) return null;
 
@@ -115,8 +120,29 @@ export const AddKeyModal: React.FC<Props> = ({
       return;
     }
     setImportContent('');
+    setUploadedFileName('');
     await onImported();
     onClose();
+  };
+
+  const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    resetMessages();
+    try {
+      const text = await file.text();
+      setImportContent(text);
+      setUploadedFileName(file.name);
+      if (file.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{') || text.trim().startsWith('[')) {
+        setImportFormat('json');
+      } else {
+        setImportFormat('env');
+      }
+    } catch {
+      setError('Could not read the selected file.');
+    } finally {
+      e.target.value = '';
+    }
   };
 
   const handleAddCustom = async () => {
@@ -314,6 +340,25 @@ export const AddKeyModal: React.FC<Props> = ({
                       {s}
                     </div>
                   ))}
+                  <div className="pt-2 mt-2 border-t border-white/10 text-[11px] text-amber-300/90 leading-relaxed space-y-1">
+                    <div>
+                      <span className="font-semibold text-amber-300">Bonus Tip:</span> Sign up with
+                      multiple separate email accounts (e.g., personal, work, or team/project
+                      emails) to generate separate API keys.
+                    </div>
+                    <div className="text-slate-300">
+                      <span className="text-cyan-300 font-medium">Example:</span> If you have{' '}
+                      <span className="text-white font-semibold">5 emails</span>, generate 1 key per
+                      account (5 keys total) and add them{' '}
+                      <span className="text-cyan-300 font-medium">one by one</span> with{' '}
+                      <span className="text-white font-medium">+ Add Key</span> (or use{' '}
+                      <span className="text-cyan-300 font-medium">Paste several</span> for bulk).
+                      LLMWand automatically rotates them and fails over on rate limits.{' '}
+                      <span className="text-slate-400">
+                        Always follow each provider&rsquo;s terms of service.
+                      </span>
+                    </div>
+                  </div>
                 </div>
               )}
 
@@ -333,20 +378,41 @@ export const AddKeyModal: React.FC<Props> = ({
           {/* MODE 2: IMPORT FILE (.env or .json) */}
           {mode === 'import' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-slate-300">
-                  Paste your <span className="font-mono text-cyan-300">.env</span> or LLMWand backup{' '}
-                  <span className="font-mono text-cyan-300">.json</span> below:
+                  Upload or paste your <span className="font-mono text-cyan-300">.env</span> or
+                  LLMWand backup <span className="font-mono text-cyan-300">.json</span>:
                 </span>
-                <select
-                  value={importFormat}
-                  onChange={(e) => setImportFormat(e.target.value as 'env' | 'json')}
-                  className="bg-black/60 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-white"
-                >
-                  <option value="env">.env Format</option>
-                  <option value="json">JSON Format</option>
-                </select>
+                <div className="flex items-center gap-2">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".env,.txt,.json,text/plain,application/json"
+                    onChange={handleFileSelected}
+                    className="hidden"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-cyan-300 inline-flex items-center gap-1.5 transition"
+                  >
+                    <Upload className="w-3.5 h-3.5" /> Upload File
+                  </button>
+                  <select
+                    value={importFormat}
+                    onChange={(e) => setImportFormat(e.target.value as 'env' | 'json')}
+                    className="bg-black/60 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white"
+                  >
+                    <option value="env">.env Format</option>
+                    <option value="json">JSON Format</option>
+                  </select>
+                </div>
               </div>
+              {uploadedFileName && (
+                <div className="text-[11px] text-emerald-300 font-mono">
+                  Loaded file: {uploadedFileName}
+                </div>
+              )}
               <textarea
                 rows={6}
                 placeholder={`GROQ_API_KEY=gsk_...

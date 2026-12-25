@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Crown,
   Download,
   ExternalLink,
@@ -55,6 +57,9 @@ export const ByokTab: React.FC<Props> = ({
   onRefresh
 }) => {
   const [togglingModelKey, setTogglingModelKey] = useState<string | null>(null);
+  const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
+  const toggleKeysExpanded = (providerId: string) =>
+    setExpandedKeys((prev) => ({ ...prev, [providerId]: !prev[providerId] }));
   const isModelOff = (providerId: string, modelId: string) =>
     disabledModels.includes(`${providerId}:${modelId}`);
   const handleToggleModel = async (providerId: string, modelId: string) => {
@@ -338,9 +343,34 @@ export const ByokTab: React.FC<Props> = ({
               </div>
             </div>
 
-            {/* Attached Keys List (with Model Scope Picker per Key!) */}
+            {/* Collapsible Attached Keys List (with Model Scope Picker per Key!) */}
             {p.keys.length > 0 ? (
-              <div className="mt-4 space-y-2">
+              <div className="mt-4">
+                <button
+                  type="button"
+                  onClick={() => toggleKeysExpanded(p.id)}
+                  className="w-full bg-black/45 hover:bg-black/60 border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs transition"
+                >
+                  <span className="flex items-center gap-2 text-slate-200 font-medium">
+                    {expandedKeys[p.id] ? (
+                      <ChevronDown className="w-4 h-4 text-cyan-400 shrink-0" />
+                    ) : (
+                      <ChevronRight className="w-4 h-4 text-cyan-400 shrink-0" />
+                    )}
+                    <span>
+                      {p.keys.length} {p.keys.length === 1 ? 'key' : 'keys'} attached
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-400/25">
+                      {p.keys.filter((k) => k.enabled && !k.usage?.onCooldown && k.lastCheckStatus !== 'error').length} healthy
+                    </span>
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    {expandedKeys[p.id] ? 'Hide keys' : 'Show keys'}
+                  </span>
+                </button>
+
+                {expandedKeys[p.id] && (
+                  <div className="mt-2 space-y-2">
                 {p.keys.map((k) => {
                   const scopeText =
                     k.allowedModels === null
@@ -416,6 +446,8 @@ export const ByokTab: React.FC<Props> = ({
                     </div>
                   );
                 })}
+                  </div>
+                )}
               </div>
             ) : (
               <div className="mt-3 text-xs text-slate-400 bg-black/30 border border-white/5 rounded-xl p-3">
