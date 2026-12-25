@@ -2,13 +2,17 @@
   "name": "llmwand-desktop",
   "version": "0.3.0",
   "description": "LLMWand native desktop tray app (Windows, macOS, Linux)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Danish9-tech/llmwand.git"
+  },
   "main": "main.js",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis zip",
-    "dist:mac": "electron-builder --mac dmg zip",
-    "dist:linux": "electron-builder --linux AppImage"
+    "dist:win": "electron-builder --win nsis zip --publish never",
+    "dist:mac": "electron-builder --mac dmg zip --publish never",
+    "dist:linux": "electron-builder --linux AppImage --publish never"
   },
   "devDependencies": {
     "electron": "^35.0.0",
