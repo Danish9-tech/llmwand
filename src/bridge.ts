@@ -420,8 +420,9 @@ export class MiddleBridge {
 
     let lastError = 'All candidates failed';
     let attempts = 0;
+    const orderedCandidates = this.diversifyCandidates(candidates, 16);
 
-    for (const candidate of candidates.slice(0, 6)) {
+    for (const candidate of orderedCandidates) {
       if (this.telemetry.isProviderOnCooldown(candidate.provider.id)) continue;
 
       attempts += 1;
@@ -438,7 +439,7 @@ export class MiddleBridge {
 
       try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 45000);
+        const timeout = setTimeout(() => controller.abort(), 25000);
         const upstream = await fetch(url, {
           method: 'POST',
           headers,
@@ -551,6 +552,30 @@ export class MiddleBridge {
     };
   }
 
+  /**
+   * Orders candidates so the top model from every distinct provider is tried first
+   * before retrying backup models on a provider that just failed or hit a rate limit.
+   */
+  private diversifyCandidates<T extends { provider: { id: string } }>(
+    candidates: T[],
+    limit = 16
+  ): T[] {
+    const primary: T[] = [];
+    const secondary: T[] = [];
+    const seenProviders = new Set<string>();
+
+    for (const c of candidates) {
+      if (!seenProviders.has(c.provider.id)) {
+        seenProviders.add(c.provider.id);
+        primary.push(c);
+      } else {
+        secondary.push(c);
+      }
+    }
+
+    return [...primary, ...secondary].slice(0, limit);
+  }
+
   async handleStreamingCompletion(
     rawReq: ChatCompletionRequest,
     res: Response,
@@ -613,8 +638,9 @@ export class MiddleBridge {
     let handoffs = 0;
     const overallStart = Date.now();
     let activeMessages: ChatMessage[] = [...req.messages];
+    const orderedCandidates = this.diversifyCandidates(candidates, 16);
 
-    for (const candidate of candidates.slice(0, 6)) {
+    for (const candidate of orderedCandidates) {
       if (this.telemetry.isProviderOnCooldown(candidate.provider.id)) continue;
 
       const attemptStart = Date.now();
