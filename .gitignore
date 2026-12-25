@@ -10,4 +10,9 @@ docs/Comparing Local AI Models-*.md
 .mcp.json
 MEMORY.md
 seed-providers.sql
+.claude/
+admin/
+landing/
+supabase/
+docs/
 

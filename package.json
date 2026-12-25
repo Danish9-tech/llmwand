@@ -10,18 +10,14 @@
   "scripts": {
     "sync:catalog": "tsx scripts/sync-catalog.ts",
     "dev": "concurrently -n BRIDGE,GUI -c cyan,magenta \"npm run dev:server\" \"npm run dev:web\"",
-    "dev:all": "concurrently -n BRIDGE,GUI,ADMIN -c cyan,magenta,yellow \"npm run dev:server\" \"npm run dev:web\" \"npm run dev:admin\"",
     "dev:server": "tsx watch src/server.ts",
     "dev:web": "npm --prefix web run dev",
-    "dev:admin": "npm --prefix admin run dev",
     "start": "tsx src/server.ts",
     "build:server": "tsc",
     "build:web": "npm --prefix web run build",
-    "build:admin": "npm --prefix admin run build",
-    "build:landing": "npm --prefix landing run build",
     "build": "npm run build:server && npm run build:web",
-    "install:all": "npm install && npm --prefix web install && npm --prefix admin install",
-    "typecheck": "tsc --noEmit && npm --prefix web run typecheck && npm --prefix admin run typecheck",
+    "install:all": "npm install && npm --prefix web install",
+    "typecheck": "tsc --noEmit && npm --prefix web run typecheck",
     "test": "npx tsx --test src/*.test.ts"
   },
   "keywords": [
