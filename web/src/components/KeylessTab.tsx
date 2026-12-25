@@ -127,7 +127,7 @@ export const KeylessTab: React.FC<Props> = ({ providers, disabledModels = [], on
                   </span>
                 </div>
 
-                {models.length > 0 ? (
+                {models.length > 0 && (
                   <div className="mt-4 space-y-2">
                     {models.map((m) => {
                       const off = isDisabled(p.id, m.id);
@@ -169,7 +169,9 @@ export const KeylessTab: React.FC<Props> = ({ providers, disabledModels = [], on
                       );
                     })}
                   </div>
-                ) : (
+                )}
+
+                {!p.localOnline && p.byokSteps.length > 0 && (
                   <div className="mt-4 bg-black/40 border border-white/10 rounded-xl p-3.5 text-xs text-slate-400 space-y-1.5">
                     <div className="text-slate-300 font-medium flex items-center gap-1.5">
                       <Terminal className="w-3.5 h-3.5 text-cyan-400" /> Quick Setup:
