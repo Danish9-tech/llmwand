@@ -103,6 +103,33 @@ OPENAI_API_BASE="http://127.0.0.1:4100/v1" OPENAI_API_KEY="sk-lw-YOUR_KEY" aider
 
 ---
 
+## Normal Direct Key vs. LLMWand
+
+> *"Instead of pasting one fragile key into every editor and crashing on rate limits, LLMWand puts a local Smart Brain (`Context Diet + Router + AES-256 Vault`) in front of all your free, BYOK, and local AI models behind one single Master Key."*
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="LLMWand 5-Stage Local Neural Architecture" width="100%" />
+</p>
+
+| What Happens | Normal Direct API Key | With LLMWand |
+| :--- | :--- | :--- |
+| **Setup** | Paste separate key &amp; URL into every editor | Paste **one Master Key** (`sk-lw-...`) once |
+| **Key Safety** | Real API key sits in plain text in editor configs | Encrypted locally in **AES-256-GCM Vault** |
+| **Prompt Size** | Sends raw logs, lockfiles &amp; diffs | **Context Diet** strips bloat (**60–80% smaller**, Pro) |
+| **Model Selection** | Locked to 1 hardcoded model | **Smart Router** (`<25ms`) picks best healthy bot |
+| **On `429` Rate Limit** | Error &amp; coding stops | **Auto-Failover** to next key or backup bot |
+| **Local GPU Models** | Separate config &amp; manual switching | Auto-joined as **Local GPU Bot** (Ollama / LM Studio) |
+| **Visibility** | Scattered across 5–10 dashboards | Live **Flow Visualizer** + local **Analytics** |
+
+### The 5-Stage Request Flow
+1. **AGENT** — Your editor (Claude Code, Cursor, Cline, Aider) sends requests to `http://127.0.0.1:4100/v1`.
+2. **MASTER KEY** — Validates `sk-lw-...` locally without exposing real provider API keys.
+3. **LOCAL BRAIN** — **Context Diet** compresses bloated inputs, **Smart Router** (`<25ms`) scores healthy providers, and **AES-256 Vault** manages key rotation &amp; cooldowns.
+4. **WORKER BOTS** — Dispatches to the best available pool: **Keyless Bot**, **BYOK Vault Bot**, or **Local GPU Bot**.
+5. **STREAM (`SSE · 200 OK`)** — Streams tokens directly back to your editor with zero prompt storage.
+
+---
+
 ## How LLMWand Compares
 
 | Feature | LLMWand | OpenRouter | LiteLLM | Direct Free Tiers |
@@ -135,6 +162,8 @@ docker compose up -d
 - **macOS / Linux:** Run `./scripts/start-llmwand.sh`
 
 On first run, LLMWand creates your encrypted local vault (`data/vault.enc`), prints your **Master Virtual Key (`sk-lw-...`)**, and opens the dashboard at **`http://127.0.0.1:4100`**.
+
+For full Docker, Windows/macOS/Linux, LAN/Tailscale, backup, log, and uninstall instructions, see **[INSTALL.md](INSTALL.md)**.
 
 ---
 
@@ -205,15 +234,20 @@ curl -i http://127.0.0.1:4100/v1/chat/completions \
 
 ## Screenshots
 
-| Overview & Live Controls | Keyless & BYOK Models |
+| Overview & Live Controls | Live Flow Visualizer |
 | :---: | :---: |
-| ![LLMWand Overview Dashboard](assets/screenshot-overview.png) | ![LLMWand Models & Toggles](assets/screenshot-models.png) |
-| *Master Key bar, Routing Strategy, Context Diet Live Preview & Health Radar* | *49+ providers, Permanent Free vs Trial badges & per-model On/Off switches* |
+| ![LLMWand Overview Dashboard](assets/screenshot-overview.jpg) | ![LLMWand Live Flow Visualizer](assets/screenshot-live-flow.jpg) |
+| *Master Key bar, Routing Strategy, Context Diet Live Preview & Health Radar* | *Real-time neural & mini-robot routing trace with live provider attribution* |
 
-| Playground & Swarm Mode | Analytics & Savings Card |
+| Keyless & Local Models | 1-Click Coding Agents |
 | :---: | :---: |
-| ![LLMWand Playground](assets/screenshot-playground.png) | ![LLMWand Analytics](assets/screenshot-analytics.png) |
-| *Live streaming, model attribution & `auto:swarm` stage badges* | *Free token budget tracker & downloadable PNG Savings Card* |
+| ![LLMWand Keyless & Local Models](assets/screenshot-models.jpg) | ![LLMWand Coding Agents](assets/screenshot-agents.jpg) |
+| *Offline Ollama/LM Studio setup guides, keyless gateways & per-model toggles* | *Pre-filled Claude Code, Cursor, Cline, Aider, Continue & OpenCode snippets* |
+
+| Analytics & Savings Card | Premium & Updates |
+| :---: | :---: |
+| ![LLMWand Analytics](assets/screenshot-analytics.jpg) | ![LLMWand Premium & Updates](assets/screenshot-premium.jpg) |
+| *Free token budget tracker, provider breakdown & downloadable PNG Savings Card* | *Live catalog feed status, license activation & Pro feature checklist* |
 
 ---
 

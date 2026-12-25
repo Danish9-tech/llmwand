@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   BarChart3,
+  Cpu,
   Crown,
   KeyRound,
   LayoutDashboard,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import { AgentsTab } from './components/AgentsTab';
 import { AnalyticsTab } from './components/AnalyticsTab';
+import { ArchitectureTab } from './components/ArchitectureTab';
 import { ByokTab } from './components/ByokTab';
 import { KeylessTab } from './components/KeylessTab';
 import { LicenseModal } from './components/LicenseModal';
@@ -30,7 +32,15 @@ import {
   VirtualKeyItem
 } from './lib/api';
 
-type NavTab = 'overview' | 'keyless' | 'byok' | 'playground' | 'agents' | 'analytics' | 'premium';
+type NavTab =
+  | 'overview'
+  | 'architecture'
+  | 'keyless'
+  | 'byok'
+  | 'playground'
+  | 'agents'
+  | 'analytics'
+  | 'premium';
 
 export default function App() {
   const [tab, setTab] = useState<NavTab>('overview');
@@ -96,6 +106,12 @@ export default function App() {
 
   const navItems: Array<{ id: NavTab; label: string; icon: React.ReactNode; badge?: string }> = [
     { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4" /> },
+    {
+      id: 'architecture',
+      label: 'Live Flow',
+      icon: <Cpu className="w-4 h-4 text-[#FF6B3D]" />,
+      badge: 'Visual'
+    },
     {
       id: 'keyless',
       label: 'Keyless Models',
@@ -239,6 +255,15 @@ export default function App() {
             onUpdateSettings={handleUpdateSettings}
             onClearPressure={handleClearPressure}
             onRefreshAll={loadAll}
+          />
+        )}
+        {tab === 'architecture' && (
+          <ArchitectureTab
+            master={master}
+            analytics={analytics}
+            catalog={catalog}
+            license={license}
+            onRefresh={loadAll}
           />
         )}
         {tab === 'keyless' && (

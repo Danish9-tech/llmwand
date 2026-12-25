@@ -1,62 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="auto" role="img" aria-label="LLMWand Architecture Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-label="LLMWand 5-stage local neural architecture diagram">
   <defs>
-    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090b"/>
-      <stop offset="100%" stop-color="#141418"/>
-    </linearGradient>
+    <pattern id="neuralGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#26262B" opacity="0.65" />
+    </pattern>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF521B" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5B742" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
   </defs>
 
-  <rect width="1200" height="320" rx="20" fill="url(#archBg)" stroke="#27272a" stroke-width="1.5"/>
-  <text x="600" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#71717a" letter-spacing="1.5">HOW LLMWAND ROUTES EVERY REQUEST</text>
+  <rect width="1000" height="420" rx="18" fill="#09090B" stroke="#26262B" stroke-width="1.5" />
+  <rect width="1000" height="420" rx="18" fill="url(#neuralGrid)" />
+  <circle cx="510" cy="200" r="175" fill="url(#coreGlow)" />
+  <circle cx="770" cy="200" r="145" fill="url(#goldGlow)" />
 
-  <rect x="40" y="96" width="248" height="148" rx="16" fill="#16161a" stroke="#27272a" stroke-width="1.5"/>
-  <text x="164" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#fafafa">Coding Agents</text>
-  <text x="164" y="156" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="600" fill="#ff6b3d">&amp; OpenAI / Anthropic SDKs</text>
-  <line x1="72" y1="176" x2="256" y2="176" stroke="#27272a" stroke-width="1"/>
-  <text x="164" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#a1a1aa">/v1/chat/completions</text>
-  <text x="164" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#a1a1aa">/v1/messages · /v1/embeddings</text>
+  <!-- Connections -->
+  <path d="M 155 190 C 195 190, 195 190, 235 190" fill="none" stroke="#FF6B3D" stroke-width="2.4" />
+  <path d="M 365 190 C 405 190, 400 100, 440 100" fill="none" stroke="#F5B742" stroke-width="2.2" />
+  <path d="M 510 140 L 510 164" fill="none" stroke="#FF6B3D" stroke-width="2.2" />
+  <path d="M 510 246 L 510 272" fill="none" stroke="#34D399" stroke-width="2.2" />
 
-  <line x1="288" y1="170" x2="358" y2="170" stroke="#ff521b" stroke-width="2.2"/>
-  <polygon points="354,163 368,170 354,177" fill="#ff521b"/>
+  <path d="M 585 195 C 635 195, 635 90, 690 90" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-dasharray="5 5" opacity="0.85" />
+  <path d="M 585 205 L 690 205" fill="none" stroke="#FF6B3D" stroke-width="2.4" />
+  <path d="M 585 215 C 635 215, 635 320, 690 320" fill="none" stroke="#34D399" stroke-width="1.7" stroke-dasharray="5 5" opacity="0.85" />
 
-  <rect x="372" y="68" width="416" height="204" rx="18" fill="#181210" stroke="#ff521b" stroke-opacity="0.78" stroke-width="1.8"/>
-  <text x="580" y="102" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="19" font-weight="800" fill="#ffffff">LLMWand Local Gateway</text>
-  <text x="580" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#ff9b70">http://127.0.0.1:4100/v1  (&lt; 25ms overhead)</text>
+  <path d="M 835 90 C 875 90, 875 190, 900 190" fill="none" stroke="#34D399" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.7" />
+  <path d="M 835 205 L 900 205" fill="none" stroke="#34D399" stroke-width="2.4" />
+  <path d="M 835 320 C 875 320, 875 220, 900 220" fill="none" stroke="#34D399" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.7" />
+  <path d="M 935 245 C 935 390, 90 390, 90 240" fill="none" stroke="#34D399" stroke-width="2.2" />
 
-  <rect x="396" y="140" width="176" height="46" rx="10" fill="#16161a" stroke="#f5b742" stroke-opacity="0.6" stroke-width="1.1"/>
-  <text x="484" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Context Diet</text>
-  <text x="484" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">60–80% compression</text>
+  <!-- Column Labels -->
+  <text x="90" y="34" text-anchor="middle" fill="#64748B" font-size="10" font-family="ui-monospace, SFMono-Regular, monospace">1. AGENT</text>
+  <text x="300" y="34" text-anchor="middle" fill="#64748B" font-size="10" font-family="ui-monospace, SFMono-Regular, monospace">2. MASTER KEY</text>
+  <text x="510" y="34" text-anchor="middle" fill="#64748B" font-size="10" font-family="ui-monospace, SFMono-Regular, monospace">3. LOCAL BRAIN</text>
+  <text x="762" y="34" text-anchor="middle" fill="#64748B" font-size="10" font-family="ui-monospace, SFMono-Regular, monospace">4. WORKER BOTS</text>
+  <text x="935" y="34" text-anchor="middle" fill="#64748B" font-size="10" font-family="ui-monospace, SFMono-Regular, monospace">5. STREAM</text>
 
-  <rect x="588" y="140" width="176" height="46" rx="10" fill="#16161a" stroke="#ff521b" stroke-opacity="0.6" stroke-width="1.1"/>
-  <text x="676" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#ffbfa8">Smart Router</text>
-  <text x="676" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">Rules + Failover</text>
-
-  <rect x="396" y="200" width="176" height="46" rx="10" fill="#16161a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.1"/>
-  <text x="484" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#a7f3d0">Per-Model Toggles</text>
-  <text x="484" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">Instant On / Off</text>
-
-  <rect x="588" y="200" width="176" height="46" rx="10" fill="#16161a" stroke="#a1a1aa" stroke-opacity="0.45" stroke-width="1.1"/>
-  <text x="676" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#e4e4e7">Swarm &amp; Radar</text>
-  <text x="676" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">auto:swarm · Health</text>
-
-  <g stroke="#ff521b" stroke-width="2" fill="none">
-    <path d="M788 170 L832 170 L832 98 L860 98"/>
-    <path d="M788 170 L860 170"/>
-    <path d="M788 170 L832 170 L832 242 L860 242"/>
+  <!-- Node 1: Agent -->
+  <rect x="25" y="140" width="130" height="100" rx="16" fill="#16161A" stroke="#34D399" stroke-width="2" />
+  <g transform="translate(79, 164)">
+    <line x1="11" y1="-5" x2="11" y2="1" stroke="#34D399" stroke-width="1.6" />
+    <circle cx="11" cy="-6" r="2.2" fill="#34D399" />
+    <rect x="0" y="1" width="22" height="16" rx="5" fill="#101012" stroke="#34D399" stroke-width="1.6" />
+    <circle cx="6.5" cy="8.5" r="2" fill="#34D399" />
+    <circle cx="15.5" cy="8.5" r="2" fill="#34D399" />
+    <line x1="7" y1="13.5" x2="15" y2="13.5" stroke="#34D399" stroke-width="1.3" stroke-linecap="round" />
   </g>
-  <polygon points="856,92 868,98 856,104" fill="#ff521b"/>
-  <polygon points="856,164 868,170 856,176" fill="#ff521b"/>
-  <polygon points="856,236 868,242 856,248" fill="#ff521b"/>
+  <text x="90" y="207" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Coding Agents</text>
+  <text x="90" y="224" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-family="ui-monospace, SFMono-Regular, monospace">Claude·Cursor·Cline</text>
 
-  <rect x="872" y="68" width="288" height="60" rx="12" fill="#16161a" stroke="#ff521b" stroke-opacity="0.6" stroke-width="1.2"/>
-  <text x="1016" y="95" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#fafafa">Keyless Cloud Pool</text>
-  <text x="1016" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#ff9b70">OVHcloud · Kilo Code · OpenCode Zen</text>
+  <!-- Node 2: Master Key -->
+  <rect x="235" y="140" width="130" height="100" rx="16" fill="#16161A" stroke="#34D399" stroke-width="2" />
+  <g transform="translate(289, 164)">
+    <line x1="11" y1="-5" x2="11" y2="1" stroke="#34D399" stroke-width="1.6" />
+    <circle cx="11" cy="-6" r="2.2" fill="#34D399" />
+    <rect x="0" y="1" width="22" height="16" rx="5" fill="#101012" stroke="#34D399" stroke-width="1.6" />
+    <circle cx="6.5" cy="8.5" r="2" fill="#34D399" />
+    <circle cx="15.5" cy="8.5" r="2" fill="#34D399" />
+    <line x1="7" y1="13.5" x2="15" y2="13.5" stroke="#34D399" stroke-width="1.3" stroke-linecap="round" />
+  </g>
+  <text x="300" y="207" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Master Key</text>
+  <text x="300" y="224" text-anchor="middle" fill="#FF6B3D" font-size="9.5" font-family="ui-monospace, SFMono-Regular, monospace">sk-lw-...master</text>
 
-  <rect x="872" y="140" width="288" height="60" rx="12" fill="#16161a" stroke="#f5b742" stroke-opacity="0.6" stroke-width="1.2"/>
-  <text x="1016" y="167" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#fafafa">BYOK Vault (AES-256-GCM)</text>
-  <text x="1016" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#fde68a">Groq · Gemini · OpenRouter · 40+ more</text>
+  <!-- Node 3A: Context Diet -->
+  <rect x="435" y="60" width="150" height="78" rx="14" fill="#16161A" stroke="#F5B742" stroke-width="2" />
+  <text x="510" y="90" text-anchor="middle" fill="#F5B742" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Context Diet</text>
+  <text x="510" y="108" text-anchor="middle" fill="#CBD5E1" font-size="8.8" font-family="ui-monospace, SFMono-Regular, monospace">Strips logs &amp; blobs</text>
+  <text x="510" y="123" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-family="ui-monospace, SFMono-Regular, monospace">60-80% smaller (PRO)</text>
 
-  <rect x="872" y="212" width="288" height="60" rx="12" fill="#16161a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.2"/>
-  <text x="1016" y="239" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#fafafa">Local Runtimes &amp; Mesh</text>
-  <text x="1016" y="258" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#6ee7b7">Ollama · LM Studio · llama.cpp</text>
+  <!-- Node 3B: Smart Router -->
+  <rect x="435" y="164" width="150" height="82" rx="16" fill="#16161A" stroke="#34D399" stroke-width="2.2" />
+  <g transform="translate(500, 182)">
+    <line x1="10" y1="-4" x2="10" y2="1" stroke="#34D399" stroke-width="1.5" />
+    <circle cx="10" cy="-5" r="2" fill="#34D399" />
+    <rect x="0" y="1" width="20" height="14" rx="4" fill="#101012" stroke="#34D399" stroke-width="1.5" />
+    <circle cx="6" cy="7.5" r="1.8" fill="#34D399" />
+    <circle cx="14" cy="7.5" r="1.8" fill="#34D399" />
+    <line x1="6.5" y1="12" x2="13.5" y2="12" stroke="#34D399" stroke-width="1.2" stroke-linecap="round" />
+  </g>
+  <text x="510" y="218" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Smart Router</text>
+  <text x="510" y="234" text-anchor="middle" fill="#FF6B3D" font-size="8.5" font-family="ui-monospace, SFMono-Regular, monospace">&lt;25ms · Health Radar</text>
+
+  <!-- Node 3C: AES-256 Vault -->
+  <rect x="435" y="272" width="150" height="74" rx="14" fill="#16161A" stroke="#34D399" stroke-width="2" />
+  <text x="510" y="301" text-anchor="middle" fill="#34D399" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif">AES-256 Vault</text>
+  <text x="510" y="319" text-anchor="middle" fill="#CBD5E1" font-size="8.8" font-family="ui-monospace, SFMono-Regular, monospace">Key Pool &amp; Failover</text>
+  <text x="510" y="334" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-family="ui-monospace, SFMono-Regular, monospace">Encrypted locally</text>
+
+  <!-- Node 4A: Keyless Bot -->
+  <rect x="690" y="50" width="145" height="80" rx="14" fill="#16161A" stroke="#1E3A4C" stroke-width="1.5" />
+  <g transform="translate(752, 68)">
+    <line x1="10" y1="-4" x2="10" y2="1" stroke="#38BDF8" stroke-width="1.5" />
+    <circle cx="10" cy="-5" r="2" fill="#38BDF8" />
+    <rect x="0" y="1" width="20" height="14" rx="4" fill="#101012" stroke="#38BDF8" stroke-width="1.4" />
+    <circle cx="6" cy="7.5" r="1.7" fill="#38BDF8" />
+    <circle cx="14" cy="7.5" r="1.7" fill="#38BDF8" />
+  </g>
+  <text x="762" y="106" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Keyless Bot</text>
+  <text x="762" y="121" text-anchor="middle" fill="#38BDF8" font-size="9" font-family="ui-monospace, SFMono-Regular, monospace">Zero-signup cloud</text>
+
+  <!-- Node 4B: BYOK Vault Bot -->
+  <rect x="690" y="165" width="145" height="80" rx="14" fill="#16161A" stroke="#34D399" stroke-width="2.2" />
+  <g transform="translate(752, 183)">
+    <line x1="10" y1="-4" x2="10" y2="1" stroke="#34D399" stroke-width="1.5" />
+    <circle cx="10" cy="-5" r="2" fill="#34D399" />
+    <rect x="0" y="1" width="20" height="14" rx="4" fill="#101012" stroke="#34D399" stroke-width="1.6" />
+    <circle cx="6" cy="7.5" r="1.7" fill="#34D399" />
+    <circle cx="14" cy="7.5" r="1.7" fill="#34D399" />
+  </g>
+  <text x="762" y="221" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif">BYOK Vault Bot</text>
+  <text x="762" y="236" text-anchor="middle" fill="#FF6B3D" font-size="9" font-family="ui-monospace, SFMono-Regular, monospace">49+ free tiers</text>
+
+  <!-- Node 4C: Local GPU Bot -->
+  <rect x="690" y="280" width="145" height="80" rx="14" fill="#16161A" stroke="#1E3A2F" stroke-width="1.5" />
+  <g transform="translate(752, 298)">
+    <line x1="10" y1="-4" x2="10" y2="1" stroke="#34D399" stroke-width="1.5" />
+    <circle cx="10" cy="-5" r="2" fill="#34D399" />
+    <rect x="0" y="1" width="20" height="14" rx="4" fill="#101012" stroke="#34D399" stroke-width="1.4" />
+    <circle cx="6" cy="7.5" r="1.7" fill="#34D399" />
+    <circle cx="14" cy="7.5" r="1.7" fill="#34D399" />
+  </g>
+  <text x="762" y="336" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Local GPU Bot</text>
+  <text x="762" y="351" text-anchor="middle" fill="#34D399" font-size="9" font-family="ui-monospace, SFMono-Regular, monospace">Ollama / LM Studio</text>
+
+  <!-- Node 5: Response Stream -->
+  <circle cx="935" cy="205" r="40" fill="#16161A" stroke="#34D399" stroke-width="2.4" />
+  <text x="935" y="201" text-anchor="middle" fill="#34D399" font-size="11.5" font-weight="700" font-family="system-ui, -apple-system, sans-serif">SSE</text>
+  <text x="935" y="216" text-anchor="middle" fill="#CBD5E1" font-size="9" font-family="ui-monospace, SFMono-Regular, monospace">200 OK</text>
+
+  <text x="500" y="400" text-anchor="middle" fill="#64748B" font-size="10" font-family="ui-monospace, SFMono-Regular, monospace">Streamed OpenAI / Anthropic tokens return directly to your editor (100% local, zero prompts stored)</text>
 </svg>

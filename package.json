@@ -17,6 +17,9 @@
     "build:web": "npm --prefix web run build",
     "build": "npm run build:server && npm run build:web",
     "install:all": "npm install && npm --prefix web install",
+    "desktop:dev": "npm --prefix desktop start",
+    "desktop:dist:win": "npm run build && npm --prefix desktop run dist:win",
+    "desktop:dist:mac": "npm run build && npm --prefix desktop run dist:mac",
     "typecheck": "tsc --noEmit && npm --prefix web run typecheck",
     "test": "npx tsx --test src/*.test.ts"
   },

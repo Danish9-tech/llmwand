@@ -25,6 +25,7 @@ import { discoverModelsForKey, mergeDiscoveredIntoProvider } from './discovery.j
 import { LicenseManager } from './license.js';
 import { discoverLocalModels, discoverMeshNodes } from './localDiscovery.js';
 import { createPersistentDietStore } from './storage/dietStore.js';
+import { applyStartupConfig, loadStartupConfig } from './startupConfig.js';
 import { TelemetryEngine } from './telemetry.js';
 import {
   Catalog,
@@ -97,6 +98,20 @@ const vault = new LocalVault();
 const telemetry = new TelemetryEngine();
 const licenseManager = new LicenseManager(vault);
 const bridge = new MiddleBridge(catalog, vault, telemetry, licenseManager);
+
+// Declarative startup config (LLMWAND_CONFIG_PATH or LLMWAND_CONFIG_JSON)
+const startupCfg = loadStartupConfig();
+if (startupCfg) {
+  const cfgSummary = applyStartupConfig(startupCfg, {
+    knownProviderIds: new Set(catalog.providers.map((p) => p.id)),
+    addProviderKey: (input) => vault.addProviderKey(input),
+    updateSettings: (patch) => bridge.updateSettings(patch)
+  });
+  for (const w of cfgSummary.warnings) console.warn(w);
+  console.log(
+    `[config] Applied startup config (${cfgSummary.keysApplied} key(s), ${cfgSummary.keysSkipped} skipped, routingUpdated=${cfgSummary.routingUpdated}).`
+  );
+}
 
 // Persistent SQLite store for Context Diet history
 const persistentDietStore = createPersistentDietStore();
