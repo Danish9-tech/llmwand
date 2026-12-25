@@ -1,52 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="100%" height="auto" role="img" aria-label="Supported Coding Agents routing into LLMWand">
   <defs>
     <linearGradient id="agBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a0a0a"/>
-      <stop offset="100%" stop-color="#0b0f1a"/>
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#141418"/>
     </linearGradient>
     <linearGradient id="hubGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.16"/>
+      <stop offset="0%" stop-color="#ff521b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f5b742" stop-opacity="0.14"/>
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="260" rx="20" fill="url(#agBg)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="1200" height="260" rx="20" fill="url(#agBg)" stroke="#27272a" stroke-width="1.5"/>
 
-  <!-- Agent Boxes Row -->
-  <g font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
-    <!-- Claude Code -->
-    <rect x="44" y="32" width="166" height="58" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.6" stroke-width="1.2"/>
-    <text x="127" y="59" fill="#f8fafc">Claude Code</text>
-    <text x="127" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#fbbf24">/v1/messages</text>
+  <g font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="44" y="32" width="166" height="58" rx="12" fill="#16161a" stroke="#f5b742" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="127" y="59" fill="#fafafa">Claude Code</text>
+    <text x="127" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#f5b742">/v1/messages</text>
 
-    <!-- Cursor -->
-    <rect x="232" y="32" width="166" height="58" rx="12" fill="#0f172a" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="315" y="59" fill="#f8fafc">Cursor</text>
-    <text x="315" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#67e8f9">OpenAI Override</text>
+    <rect x="232" y="32" width="166" height="58" rx="12" fill="#16161a" stroke="#ff521b" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="315" y="59" fill="#fafafa">Cursor</text>
+    <text x="315" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#ff9b70">OpenAI Override</text>
 
-    <!-- Cline -->
-    <rect x="420" y="32" width="166" height="58" rx="12" fill="#0f172a" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="503" y="59" fill="#f8fafc">Cline</text>
-    <text x="503" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#67e8f9">VS Code Ext</text>
+    <rect x="420" y="32" width="166" height="58" rx="12" fill="#16161a" stroke="#ff521b" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="503" y="59" fill="#fafafa">Cline</text>
+    <text x="503" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#ff9b70">VS Code Ext</text>
 
-    <!-- Aider -->
-    <rect x="608" y="32" width="166" height="58" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="691" y="59" fill="#f8fafc">Aider</text>
+    <rect x="608" y="32" width="166" height="58" rx="12" fill="#16161a" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="691" y="59" fill="#fafafa">Aider</text>
     <text x="691" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#6ee7b7">CLI Pair Coder</text>
 
-    <!-- Continue -->
-    <rect x="796" y="32" width="166" height="58" rx="12" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="879" y="59" fill="#f8fafc">Continue</text>
-    <text x="879" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#d8b4fe">config.json</text>
+    <rect x="796" y="32" width="166" height="58" rx="12" fill="#16161a" stroke="#a1a1aa" stroke-opacity="0.45" stroke-width="1.2"/>
+    <text x="879" y="59" fill="#fafafa">Continue</text>
+    <text x="879" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#d4d4d8">config.json</text>
 
-    <!-- OpenCode -->
-    <rect x="984" y="32" width="166" height="58" rx="12" fill="#0f172a" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1067" y="59" fill="#f8fafc">OpenCode</text>
-    <text x="1067" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#67e8f9">opencode.json</text>
+    <rect x="984" y="32" width="166" height="58" rx="12" fill="#16161a" stroke="#ff521b" stroke-opacity="0.65" stroke-width="1.2"/>
+    <text x="1067" y="59" fill="#fafafa">OpenCode</text>
+    <text x="1067" y="77" font-family="ui-monospace, monospace" font-size="11" font-weight="500" fill="#ff9b70">opencode.json</text>
   </g>
 
-  <!-- Connector Lines -->
-  <g stroke="#00e5ff" stroke-opacity="0.45" stroke-width="1.6" fill="none">
+  <g stroke="#ff521b" stroke-opacity="0.55" stroke-width="1.6" fill="none">
     <path d="M127 90 L127 124 L600 124 L600 150"/>
     <path d="M315 90 L315 124 L600 124"/>
     <path d="M503 90 L503 124 L600 124"/>
@@ -54,10 +46,9 @@
     <path d="M879 90 L879 124 L600 124"/>
     <path d="M1067 90 L1067 124 L600 124"/>
   </g>
-  <polygon points="593,146 607,146 600,157" fill="#00e5ff"/>
+  <polygon points="593,146 607,146 600,157" fill="#ff521b"/>
 
-  <!-- Unified Gateway Hub -->
-  <rect x="260" y="160" width="680" height="72" rx="16" fill="url(#hubGrad)" stroke="#00e5ff" stroke-opacity="0.7" stroke-width="1.6"/>
-  <text x="600" y="191" text-anchor="middle" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="19" font-weight="800" fill="#ffffff">LLMWand Unified Local Gateway</text>
-  <text x="600" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#00e5ff">http://127.0.0.1:4100/v1  ·  Single sk-lw-**** Virtual Key  ·  Auto-Failover</text>
+  <rect x="260" y="160" width="680" height="72" rx="16" fill="url(#hubGrad)" stroke="#ff521b" stroke-opacity="0.75" stroke-width="1.6"/>
+  <text x="600" y="191" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="19" font-weight="800" fill="#ffffff">LLMWand Unified Local Gateway</text>
+  <text x="600" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#ff9b70">http://127.0.0.1:4100/v1  ·  Single sk-lw-**** Virtual Key  ·  Auto-Failover</text>
 </svg>

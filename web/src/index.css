@@ -2,28 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/* LLMWand x Astryx Design System — Pure Carbon & Signal Coral */
+:root {
+  color-scheme: dark;
+  --color-background-body: #09090b;
+  --color-background-surface: #101012;
+  --color-background-card: #16161a;
+  --color-background-muted: #1f1f24;
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+  --color-border: #26262b;
+  --color-border-emphasized: rgba(255, 107, 61, 0.55);
+  --color-accent: #ff521b;
+  --color-accent-bright: #ff6b3d;
+  --color-on-accent: #09090b;
+  --color-pro: #f5b742;
+  --color-success: #10b981;
+  --font-family-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-family-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-family-code: 'JetBrains Mono', Consolas, ui-monospace, monospace;
+}
+
 @layer base {
+  html,
   body {
-    background-color: #06080F;
-    background-image:
-      radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.08), transparent 34%),
-      radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.09), transparent 36%);
+    font-family: var(--font-family-body);
+    background-color: var(--color-background-body);
+    color: var(--color-text-primary);
     min-height: 100vh;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 60% 35% at 15% -5%, rgba(255, 82, 27, 0.14), transparent 60%),
+      radial-gradient(ellipse 45% 30% at 88% 4%, rgba(245, 183, 66, 0.06), transparent 60%),
+      radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: auto, auto, 24px 24px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-family-heading);
+    letter-spacing: -0.025em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-family-code);
   }
 }
 
 .glass-card {
-  background: rgba(13, 18, 32, 0.78);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #18181c 0%, #131316 100%);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .glass-card-hover {
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .glass-card-hover:hover {
-  border-color: rgba(34, 211, 238, 0.35);
+  border-color: var(--color-border-emphasized);
+  box-shadow: 0 1px 0 rgba(255, 107, 61, 0.12) inset, 0 0 28px rgba(255, 82, 27, 0.14);
 }
 
 ::-webkit-scrollbar {
@@ -31,9 +76,12 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #06080F;
+  background: var(--color-background-body);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: #2e2e35;
   border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 82, 27, 0.6);
 }

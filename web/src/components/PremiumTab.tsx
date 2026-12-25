@@ -57,11 +57,11 @@ const PRO_FEATURES = [
 
 const POLAR_CHECKOUT_URL =
   (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_POLAR_CHECKOUT_URL ||
-  'https://polar.sh';
+  'https://landing-zeta-brown-47.vercel.app/#pricing';
 
 const LANDING_PRICING_URL =
   (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_LANDING_URL ||
-  'https://llmwand.vercel.app/#pricing';
+  'https://landing-zeta-brown-47.vercel.app/#pricing';
 
 export const PremiumTab: React.FC<Props> = ({
   license,

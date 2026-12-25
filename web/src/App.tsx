@@ -117,11 +117,11 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row text-slate-100">
       {/* User App Sidebar (Admin Panel is strictly separated into /admin app!) */}
-      <aside className="w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-white/10 bg-[#080B14]/90 backdrop-blur-xl p-4 flex flex-col justify-between">
+      <aside className="w-full md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-[#26262B] bg-[#101012] p-4 flex flex-col justify-between">
         <div>
           <div className="flex items-center gap-3 px-2 py-2 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-600 flex items-center justify-center shadow-[0_0_25px_rgba(34,211,238,0.3)]">
-              <Wand2 className="w-5 h-5 text-obsidian" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#FF6B3D] to-[#FF3D00] flex items-center justify-center shadow-[0_0_24px_rgba(255,82,27,0.38)]">
+              <Wand2 className="w-5 h-5 text-[#09090B]" />
             </div>
             <div>
               <div className="font-bold text-lg tracking-tight text-white">LLMWand</div>

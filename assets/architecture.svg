@@ -1,68 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="auto" role="img" aria-label="LLMWand Architecture Diagram">
   <defs>
     <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0a0a0a"/>
-      <stop offset="100%" stop-color="#0b0f1a"/>
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#141418"/>
     </linearGradient>
   </defs>
 
-  <rect width="1200" height="320" rx="20" fill="url(#archBg)" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="600" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#64748b" letter-spacing="1.5">HOW LLMWAND ROUTES EVERY REQUEST</text>
+  <rect width="1200" height="320" rx="20" fill="url(#archBg)" stroke="#27272a" stroke-width="1.5"/>
+  <text x="600" y="38" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#71717a" letter-spacing="1.5">HOW LLMWAND ROUTES EVERY REQUEST</text>
 
-  <!-- Column 1: Clients -->
-  <rect x="40" y="96" width="248" height="148" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="164" y="132" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Coding Agents</text>
-  <text x="164" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="#00e5ff">&amp; OpenAI / Anthropic SDKs</text>
-  <line x1="72" y1="176" x2="256" y2="176" stroke="#1e293b" stroke-width="1"/>
-  <text x="164" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">/v1/chat/completions</text>
-  <text x="164" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#94a3b8">/v1/messages · /v1/embeddings</text>
+  <rect x="40" y="96" width="248" height="148" rx="16" fill="#16161a" stroke="#27272a" stroke-width="1.5"/>
+  <text x="164" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="700" fill="#fafafa">Coding Agents</text>
+  <text x="164" y="156" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="600" fill="#ff6b3d">&amp; OpenAI / Anthropic SDKs</text>
+  <line x1="72" y1="176" x2="256" y2="176" stroke="#27272a" stroke-width="1"/>
+  <text x="164" y="200" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#a1a1aa">/v1/chat/completions</text>
+  <text x="164" y="220" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#a1a1aa">/v1/messages · /v1/embeddings</text>
 
-  <!-- Arrow 1 -> 2 -->
-  <line x1="288" y1="170" x2="358" y2="170" stroke="#00e5ff" stroke-width="2.2"/>
-  <polygon points="354,163 368,170 354,177" fill="#00e5ff"/>
+  <line x1="288" y1="170" x2="358" y2="170" stroke="#ff521b" stroke-width="2.2"/>
+  <polygon points="354,163 368,170 354,177" fill="#ff521b"/>
 
-  <!-- Column 2: Middle Bridge -->
-  <rect x="372" y="68" width="416" height="204" rx="18" fill="#0b1526" stroke="#00e5ff" stroke-opacity="0.7" stroke-width="1.8"/>
-  <text x="580" y="102" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="19" font-weight="800" fill="#ffffff">LLMWand Local Gateway</text>
-  <text x="580" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#00e5ff">http://127.0.0.1:4100/v1  (&lt; 25ms overhead)</text>
+  <rect x="372" y="68" width="416" height="204" rx="18" fill="#181210" stroke="#ff521b" stroke-opacity="0.78" stroke-width="1.8"/>
+  <text x="580" y="102" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="19" font-weight="800" fill="#ffffff">LLMWand Local Gateway</text>
+  <text x="580" y="122" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" fill="#ff9b70">http://127.0.0.1:4100/v1  (&lt; 25ms overhead)</text>
 
-  <!-- Internal Feature Pills -->
-  <rect x="396" y="140" width="176" height="46" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.1"/>
-  <text x="484" y="160" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Context Diet</text>
-  <text x="484" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">60–80% compression</text>
+  <rect x="396" y="140" width="176" height="46" rx="10" fill="#16161a" stroke="#f5b742" stroke-opacity="0.6" stroke-width="1.1"/>
+  <text x="484" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#fde68a">Context Diet</text>
+  <text x="484" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">60–80% compression</text>
 
-  <rect x="588" y="140" width="176" height="46" rx="10" fill="#0f172a" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.1"/>
-  <text x="676" y="160" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#a5f3fc">Smart Router</text>
-  <text x="676" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Rules + Failover</text>
+  <rect x="588" y="140" width="176" height="46" rx="10" fill="#16161a" stroke="#ff521b" stroke-opacity="0.6" stroke-width="1.1"/>
+  <text x="676" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#ffbfa8">Smart Router</text>
+  <text x="676" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">Rules + Failover</text>
 
-  <rect x="396" y="200" width="176" height="46" rx="10" fill="#0f172a" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.1"/>
-  <text x="484" y="220" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#a7f3d0">Per-Model Toggles</text>
-  <text x="484" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">Instant On / Off</text>
+  <rect x="396" y="200" width="176" height="46" rx="10" fill="#16161a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.1"/>
+  <text x="484" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#a7f3d0">Per-Model Toggles</text>
+  <text x="484" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">Instant On / Off</text>
 
-  <rect x="588" y="200" width="176" height="46" rx="10" fill="#0f172a" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.1"/>
-  <text x="676" y="220" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#e9d5ff">Swarm &amp; Radar</text>
-  <text x="676" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#94a3b8">auto:swarm · Health</text>
+  <rect x="588" y="200" width="176" height="46" rx="10" fill="#16161a" stroke="#a1a1aa" stroke-opacity="0.45" stroke-width="1.1"/>
+  <text x="676" y="220" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#e4e4e7">Swarm &amp; Radar</text>
+  <text x="676" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#a1a1aa">auto:swarm · Health</text>
 
-  <!-- Arrow 2 -> 3 -->
-  <g stroke="#00e5ff" stroke-width="2" fill="none">
+  <g stroke="#ff521b" stroke-width="2" fill="none">
     <path d="M788 170 L832 170 L832 98 L860 98"/>
     <path d="M788 170 L860 170"/>
     <path d="M788 170 L832 170 L832 242 L860 242"/>
   </g>
-  <polygon points="856,92 868,98 856,104" fill="#00e5ff"/>
-  <polygon points="856,164 868,170 856,176" fill="#00e5ff"/>
-  <polygon points="856,236 868,242 856,248" fill="#00e5ff"/>
+  <polygon points="856,92 868,98 856,104" fill="#ff521b"/>
+  <polygon points="856,164 868,170 856,176" fill="#ff521b"/>
+  <polygon points="856,236 868,242 856,248" fill="#ff521b"/>
 
-  <!-- Column 3: Providers -->
-  <rect x="872" y="68" width="288" height="60" rx="12" fill="#0f172a" stroke="#00e5ff" stroke-opacity="0.55" stroke-width="1.2"/>
-  <text x="1016" y="95" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Keyless Cloud Pool</text>
-  <text x="1016" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#67e8f9">OVHcloud · Kilo Code · OpenCode Zen</text>
+  <rect x="872" y="68" width="288" height="60" rx="12" fill="#16161a" stroke="#ff521b" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="1016" y="95" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#fafafa">Keyless Cloud Pool</text>
+  <text x="1016" y="114" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#ff9b70">OVHcloud · Kilo Code · OpenCode Zen</text>
 
-  <rect x="872" y="140" width="288" height="60" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.2"/>
-  <text x="1016" y="167" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">BYOK Vault (AES-256-GCM)</text>
+  <rect x="872" y="140" width="288" height="60" rx="12" fill="#16161a" stroke="#f5b742" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="1016" y="167" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#fafafa">BYOK Vault (AES-256-GCM)</text>
   <text x="1016" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#fde68a">Groq · Gemini · OpenRouter · 40+ more</text>
 
-  <rect x="872" y="212" width="288" height="60" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.2"/>
-  <text x="1016" y="239" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Local Runtimes &amp; Mesh</text>
+  <rect x="872" y="212" width="288" height="60" rx="12" fill="#16161a" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.2"/>
+  <text x="1016" y="239" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14.5" font-weight="700" fill="#fafafa">Local Runtimes &amp; Mesh</text>
   <text x="1016" y="258" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#6ee7b7">Ollama · LM Studio · llama.cpp</text>
 </svg>
