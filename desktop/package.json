@@ -22,6 +22,7 @@
     "appId": "me.danitechs.llmwand",
     "productName": "LLMWand",
     "copyright": "Copyright © 2026 LLMWand",
+    "npmRebuild": false,
     "directories": {
       "output": "dist-electron"
     },
