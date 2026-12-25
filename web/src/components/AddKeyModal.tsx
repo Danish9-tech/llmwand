@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Crown, ExternalLink, FileUp, Globe, KeyRound, Loader2, X } from 'lucide-react';
 import { api, DiscoveredModel, LicenseStatus, ProviderItem } from '../lib/api';
 
@@ -53,6 +53,14 @@ export const AddKeyModal: React.FC<Props> = ({
     () => providers.find((p) => p.id === providerId) || providers[0],
     [providers, providerId]
   );
+
+  useEffect(() => {
+    if (!open) return;
+    setProviderId(initialProviderId || providers[0]?.id || 'groq');
+    setMode('provider');
+    setError('');
+    setRequiresPro(false);
+  }, [open, initialProviderId, providers]);
 
   if (!open) return null;
 
@@ -143,14 +151,19 @@ export const AddKeyModal: React.FC<Props> = ({
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="glass-card rounded-2xl w-full max-w-2xl border border-white/15 shadow-2xl overflow-hidden">
         <div className="p-5 border-b border-white/10 flex items-center justify-between">
-          <h3 className="text-lg font-bold text-white">Add Key & Auto-Fetch Models</h3>
+          <h3 className="text-lg font-bold text-white">
+            {initialProviderId && selectedProvider
+              ? `Add ${selectedProvider.name} Key`
+              : 'Add Key & Auto-Fetch Models'}
+          </h3>
           <button onClick={onClose} className="text-slate-400 hover:text-white p-1">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5 space-y-5">
-          {/* Mode Tabs (matching Provider key | Import file | Custom endpoint) */}
+          {/* Mode Tabs (hidden when opened from a specific provider card) */}
+          {!initialProviderId && (
           <div className="inline-flex p-1 rounded-xl bg-black/50 border border-white/10 gap-1">
             <button
               onClick={() => {
@@ -195,11 +208,13 @@ export const AddKeyModal: React.FC<Props> = ({
               )}
             </button>
           </div>
+          )}
 
           {/* MODE 1: PROVIDER KEY */}
           {mode === 'provider' && (
             <div className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className={`grid grid-cols-1 ${initialProviderId ? '' : 'sm:grid-cols-2'} gap-3`}>
+                {!initialProviderId && (
                 <div>
                   <label className="text-xs text-slate-400 block mb-1.5">Platform</label>
                   <select
@@ -214,6 +229,7 @@ export const AddKeyModal: React.FC<Props> = ({
                     ))}
                   </select>
                 </div>
+                )}
 
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
