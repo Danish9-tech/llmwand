@@ -160,6 +160,23 @@ function createWindow(bridgeReady) {
     }
   });
 
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      if (!url.startsWith(BASE_URL)) {
+        shell.openExternal(url);
+        return { action: 'deny' };
+      }
+    }
+    return { action: 'allow' };
+  });
+
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    if ((url.startsWith('http://') || url.startsWith('https://')) && !url.startsWith(BASE_URL)) {
+      event.preventDefault();
+      shell.openExternal(url);
+    }
+  });
+
   if (bridgeReady) {
     mainWindow.loadURL(BASE_URL);
   } else {

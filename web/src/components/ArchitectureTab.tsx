@@ -588,7 +588,13 @@ export const ArchitectureTab: React.FC<Props> = ({
           edgeKey: respEdge,
           timeMs: `${serverLatency || elapsed}ms`,
           title: `LIVE · ${providerId} Answered (200 OK)`,
-          detail: `Model: ${modelId} · Latency: ${serverLatency || elapsed}ms${dietSaved > 0 ? ` · Diet saved ${dietSaved} tok` : ''}`,
+          detail: `Model: ${modelId} · Latency: ${serverLatency || elapsed}ms${
+            dietSaved > 0
+              ? ` · Diet saved ${dietSaved} tok`
+              : mode === 'coding'
+                ? ' · Diet: 0 tok (short prompt, Pro required, or toggle off)'
+                : ''
+          }`,
           status: 'ok'
         },
         {

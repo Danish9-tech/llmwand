@@ -68,9 +68,9 @@ export const LicenseModal: React.FC<Props> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="glass-card rounded-2xl w-full max-w-lg border border-amber-400/35 shadow-2xl overflow-hidden">
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div className="glass-card rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col border border-amber-400/35 shadow-2xl overflow-hidden my-auto">
+        <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
           <h3 className="text-lg font-bold text-amber-300 flex items-center gap-2">
             <Crown className="w-5 h-5" /> LLMWand Pro License
           </h3>
@@ -79,7 +79,7 @@ export const LicenseModal: React.FC<Props> = ({
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-5 space-y-3 overflow-y-auto flex-1">
           <div className="bg-black/45 border border-white/10 rounded-xl p-4 flex items-center justify-between">
             <div>
               <div className="text-xs text-slate-400">Current Plan</div>
