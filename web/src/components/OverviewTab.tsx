@@ -225,7 +225,7 @@ export const OverviewTab: React.FC<Props> = ({
           <a
             href={
               (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_LANDING_URL ||
-              'https://landing-zeta-brown-47.vercel.app/#pricing'
+              'https://danitechs.me/#pricing'
             }
             target="_blank"
             rel="noopener noreferrer"

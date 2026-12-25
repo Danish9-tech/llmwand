@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/Node-20%2B-34d399?style=for-the-badge&logo=node.js&logoColor=white" alt="Node 20+" />
     <img src="https://img.shields.io/badge/Docker-Ready-38bdf8?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
     <img src="https://img.shields.io/badge/Providers-49%2B-a855f7?style=for-the-badge" alt="49+ Providers" />
-    <a href="https://landing-zeta-brown-47.vercel.app/#pricing"><img src="https://img.shields.io/badge/Go_Pro-%2419%2Fyr_·_%2439_Lifetime-f59e0b?style=for-the-badge" alt="Go Pro" /></a>
+    <a href="https://danitechs.me/#pricing"><img src="https://img.shields.io/badge/Go_Pro-%2419%2Fyr_·_%2439_Lifetime-f59e0b?style=for-the-badge" alt="Go Pro" /></a>
   </p>
 
   <p>
@@ -156,7 +156,7 @@ The core local router stays **free and MIT open-source forever**. Upgrade when y
 5. **LAN Compute Mesh** — Pool Ollama / llama.cpp nodes across Wi-Fi and Tailscale machines.
 6. **Team Virtual Keys** — Mint scoped `sk-lw-...` keys with per-key daily request and token quota caps.
 
-Checkout is handled securely via **Polar.sh** — your license key arrives instantly in your purchase email and post-checkout page. **[Go Pro →](https://landing-zeta-brown-47.vercel.app/#pricing)**
+Checkout is handled securely via **Polar.sh** — your license key arrives instantly in your purchase email and post-checkout page. **[Go Pro →](https://danitechs.me/#pricing)**
 
 ---
 

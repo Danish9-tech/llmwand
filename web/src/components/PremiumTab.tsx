@@ -57,11 +57,11 @@ const PRO_FEATURES = [
 
 const POLAR_CHECKOUT_URL =
   (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_POLAR_CHECKOUT_URL ||
-  'https://landing-zeta-brown-47.vercel.app/#pricing';
+  'https://danitechs.me/#pricing';
 
 const LANDING_PRICING_URL =
   (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_LANDING_URL ||
-  'https://landing-zeta-brown-47.vercel.app/#pricing';
+  'https://danitechs.me/#pricing';
 
 export const PremiumTab: React.FC<Props> = ({
   license,
@@ -259,7 +259,7 @@ export const PremiumTab: React.FC<Props> = ({
             value={keyInput}
             onChange={(e) => setKeyInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleActivate()}
-            placeholder="LLMWAND-PRO-XXXX-XXXX-XXXX"
+            placeholder="LW-PRO-XXXX-XXXX-XXXX"
             className="flex-1 bg-black/55 border border-white/15 focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs font-mono text-white outline-none"
           />
           <button
