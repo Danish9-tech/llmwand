@@ -26,13 +26,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install root and web dependencies
-        run: npm run install:all
+        run: npm install --ignore-scripts && npm --prefix web install
 
       - name: Build bridge and web dashboard
         run: npm run build
@@ -64,4 +64,4 @@ jobs:
             desktop/dist-electron/*.dmg
             desktop/dist-electron/*.AppImage
           fail_on_unmatched_files: false
-          generate_release_notes: true
+          generate_release_notes: false
