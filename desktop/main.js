@@ -10,6 +10,7 @@ let mainWindow = null;
 let tray = null;
 let bridgeProcess = null;
 let isQuitting = false;
+let logBuffer = [];
 
 function getAppRoot() {
   if (app.isPackaged) {
@@ -22,8 +23,24 @@ function getDataDir() {
   return path.join(app.getPath('userData'), 'data');
 }
 
+function getLogFile() {
+  const dir = path.join(app.getPath('userData'), 'logs');
+  fs.mkdirSync(dir, { recursive: true });
+  return path.join(dir, 'bridge.log');
+}
+
+function appendLog(text) {
+  const line = String(text);
+  logBuffer.push(line);
+  if (logBuffer.length > 80) logBuffer.shift();
+  try {
+    fs.appendFileSync(getLogFile(), line);
+  } catch {
+    // ignore file logging errors
+  }
+}
+
 function createTrayIcon() {
-  // Minimal 16x16 Signal Coral circle PNG (base64) so tray works without external asset files
   const coralSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
     <rect width="32" height="32" rx="8" fill="#09090B"/>
     <circle cx="16" cy="16" r="8" fill="#FF6B3D"/>
@@ -39,8 +56,11 @@ function startBridge() {
   const dataDir = getDataDir();
   fs.mkdirSync(dataDir, { recursive: true });
 
+  appendLog(`\n--- LLMWand Desktop boot ${new Date().toISOString()} ---\n`);
+  appendLog(`appRoot=${rootDir}\nserverEntry=${serverEntry}\n`);
+
   if (!fs.existsSync(serverEntry)) {
-    console.error('[Desktop] Missing compiled bridge:', serverEntry);
+    appendLog(`[Desktop] ERROR: Missing compiled bridge: ${serverEntry}\n`);
     return;
   }
 
@@ -57,10 +77,11 @@ function startBridge() {
     stdio: 'pipe'
   });
 
-  bridgeProcess.stdout?.on('data', (chunk) => process.stdout.write(`[Bridge] ${chunk}`));
-  bridgeProcess.stderr?.on('data', (chunk) => process.stderr.write(`[Bridge] ${chunk}`));
+  bridgeProcess.stdout?.on('data', (chunk) => appendLog(`[Bridge] ${chunk}`));
+  bridgeProcess.stderr?.on('data', (chunk) => appendLog(`[Bridge ERR] ${chunk}`));
+  bridgeProcess.on('error', (err) => appendLog(`[Desktop] Spawn error: ${err.message}\n`));
   bridgeProcess.on('exit', (code) => {
-    console.log(`[Desktop] Bridge exited with code ${code}`);
+    appendLog(`[Desktop] Bridge exited with code ${code}\n`);
     bridgeProcess = null;
   });
 }
@@ -72,7 +93,7 @@ function stopBridge() {
   }
 }
 
-async function waitForBridge(timeoutMs = 15000) {
+async function waitForBridge(timeoutMs = 20000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {
@@ -99,7 +120,33 @@ async function copyMasterKeyToClipboard() {
   }
 }
 
-function createWindow() {
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function buildErrorDataUrl() {
+  const snippet = escapeHtml(logBuffer.join('').slice(-2500) || 'No bridge output captured.');
+  const html = `<!doctype html>
+<html><head><meta charset="utf-8"><title>LLMWand</title>
+<style>
+  body { margin:0; padding:32px; background:#09090B; color:#f1f5f9; font-family:system-ui,sans-serif; }
+  .card { max-width:760px; margin:40px auto; background:#16161A; border:1px solid #26262B; border-radius:16px; padding:24px; }
+  h1 { margin:0 0 8px; font-size:20px; color:#FF6B3D; }
+  p { margin:0 0 16px; font-size:13px; color:#94a3b8; }
+  pre { background:#09090B; border:1px solid #26262B; border-radius:10px; padding:14px; font-size:11px; color:#cbd5e1; overflow:auto; max-height:360px; white-space:pre-wrap; }
+</style></head>
+<body><div class="card">
+  <h1>LLMWand Bridge Failed to Start</h1>
+  <p>Check the log below (saved at ${escapeHtml(getLogFile())}):</p>
+  <pre>${snippet}</pre>
+</div></body></html>`;
+  return `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
+}
+
+function createWindow(bridgeReady) {
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 820,
@@ -113,7 +160,11 @@ function createWindow() {
     }
   });
 
-  mainWindow.loadURL(BASE_URL);
+  if (bridgeReady) {
+    mainWindow.loadURL(BASE_URL);
+  } else {
+    mainWindow.loadURL(buildErrorDataUrl());
+  }
 
   mainWindow.on('close', (event) => {
     if (!isQuitting) {
@@ -125,7 +176,7 @@ function createWindow() {
 
 function showWindow() {
   if (!mainWindow) {
-    createWindow();
+    createWindow(true);
   } else {
     mainWindow.show();
     mainWindow.focus();
@@ -140,6 +191,7 @@ function buildTrayMenu() {
     { label: 'Open Dashboard', click: () => showWindow() },
     { label: 'Copy Master Key', click: () => copyMasterKeyToClipboard() },
     { label: 'Open Data Folder', click: () => shell.openPath(getDataDir()) },
+    { label: 'Open Logs Folder', click: () => shell.openPath(path.dirname(getLogFile())) },
     { type: 'separator' },
     {
       label: 'Start at Login',
@@ -164,14 +216,14 @@ function buildTrayMenu() {
 
 app.whenReady().then(async () => {
   startBridge();
-  await waitForBridge();
+  const ready = await waitForBridge();
 
   tray = new Tray(createTrayIcon());
   tray.setToolTip(`LLMWand (${BASE_URL})`);
   tray.on('double-click', () => showWindow());
   buildTrayMenu();
 
-  createWindow();
+  createWindow(ready);
 
   app.on('activate', () => {
     showWindow();

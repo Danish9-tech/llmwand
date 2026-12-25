@@ -35,7 +35,7 @@ jobs:
         run: npm install --ignore-scripts && npm --prefix web install
 
       - name: Build bridge and web dashboard
-        run: npm run build
+        run: npm run build && npm prune --omit=dev
 
       - name: Install desktop dependencies
         run: npm --prefix desktop install

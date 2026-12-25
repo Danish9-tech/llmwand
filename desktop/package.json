@@ -32,6 +32,14 @@
     ],
     "extraResources": [
       {
+        "from": "../package.json",
+        "to": "app/package.json"
+      },
+      {
+        "from": "../node_modules",
+        "to": "app/node_modules"
+      },
+      {
         "from": "../dist",
         "to": "app/dist"
       },
