@@ -415,15 +415,30 @@ app.post('/v1/embeddings', requireVirtualKey, async (req, res) => {
     return;
   }
 
+  const DEFAULT_EMBEDDING_MODELS: Record<string, string> = {
+    google: 'gemini-embedding-001',
+    openrouter: 'openai/text-embedding-3-small',
+    cloudflare: '@cf/baai/bge-base-en-v1.5',
+    mistral: 'mistral-embed',
+    cohere: 'embed-english-v3.0'
+  };
+
   let lastError = 'All embedding providers failed';
   for (const c of candidates) {
+    const isLocal = ['ollama', 'lmstudio', 'llamacpp'].includes(c.provider.id);
+    if (isLocal && !c.provider.localOnline) continue;
+
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (c.apiKey) headers['Authorization'] = `Bearer ${c.apiKey}`;
+    const outboundBody = isSpecificModel
+      ? body
+      : { ...body, model: DEFAULT_EMBEDDING_MODELS[c.provider.id] || body.model || 'text-embedding-3-small' };
+
     try {
       const upstream = await fetch(`${c.resolvedBaseUrl}/embeddings`, {
         method: 'POST',
         headers,
-        body: JSON.stringify(body)
+        body: JSON.stringify(outboundBody)
       });
       if (!upstream.ok) {
         lastError = `${c.provider.id} (${upstream.status}): ${(await upstream.text()).slice(0, 200)}`;
