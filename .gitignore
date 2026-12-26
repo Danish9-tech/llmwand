@@ -11,6 +11,7 @@ docs/Comparing Local AI Models-*.md
 MEMORY.md
 seed-providers.sql
 .claude/
+desktop/cloud-config.json
 admin/
 landing/
 supabase/

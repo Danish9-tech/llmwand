@@ -40,6 +40,21 @@ jobs:
       - name: Install desktop dependencies
         run: npm --prefix desktop install
 
+      - name: Write public cloud config for license & catalog sync
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const cfg = {
+              supabaseUrl: (process.env.SUPABASE_URL || "").trim(),
+              supabaseAnonKey: (process.env.SUPABASE_ANON_KEY || "").trim()
+            };
+            fs.writeFileSync("desktop/cloud-config.json", JSON.stringify(cfg));
+          '
+
       - name: Package desktop app
         run: ${{ matrix.cmd }}
 

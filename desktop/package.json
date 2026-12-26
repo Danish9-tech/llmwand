@@ -28,7 +28,8 @@
     },
     "files": [
       "main.js",
-      "package.json"
+      "package.json",
+      "cloud-config.json"
     ],
     "extraResources": [
       {

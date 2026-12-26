@@ -50,11 +50,24 @@ function createTrayIcon() {
   return nativeImage.createFromDataURL(dataUrl).resize({ width: 16, height: 16 });
 }
 
+function loadBundledCloudConfig() {
+  try {
+    const cfgPath = path.join(__dirname, 'cloud-config.json');
+    if (fs.existsSync(cfgPath)) {
+      return JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+    }
+  } catch {
+    // ignore missing or invalid cloud config
+  }
+  return {};
+}
+
 function startBridge() {
   const rootDir = getAppRoot();
   const serverEntry = path.join(rootDir, 'dist', 'server.js');
   const dataDir = getDataDir();
   fs.mkdirSync(dataDir, { recursive: true });
+  const cloudCfg = loadBundledCloudConfig();
 
   appendLog(`\n--- LLMWand Desktop boot ${new Date().toISOString()} ---\n`);
   appendLog(`appRoot=${rootDir}\nserverEntry=${serverEntry}\n`);
@@ -72,7 +85,9 @@ function startBridge() {
       NODE_ENV: 'production',
       PORT: String(PORT),
       HOST: '127.0.0.1',
-      LLMWAND_DATA_DIR: dataDir
+      LLMWAND_DATA_DIR: dataDir,
+      SUPABASE_URL: process.env.SUPABASE_URL || cloudCfg.supabaseUrl || '',
+      SUPABASE_ANON_KEY: process.env.SUPABASE_ANON_KEY || cloudCfg.supabaseAnonKey || ''
     },
     stdio: 'pipe'
   });
